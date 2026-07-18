@@ -1,0 +1,27 @@
+import { ScrollView } from "react-native";
+import { Card, Chip, Text } from "react-native-paper";
+
+export default function AlertsScreen() {
+	return (
+		<ScrollView
+			style={{ backgroundColor: "#000000" }}
+			contentContainerStyle={{ padding: 20, gap: 16 }}
+		>
+			<Text variant="headlineSmall">Safety alerts</Text>
+			<Text>
+				Only verified responders who opt in to nearby alerts can receive
+				incident notifications.
+			</Text>
+			<Card style={{ backgroundColor: "#19382E" }}>
+				<Card.Content style={{ gap: 10 }}>
+					<Chip icon="bell-check">Alerts are private</Chip>
+					<Text variant="titleMedium">No active alerts</Text>
+					<Text>
+						When an eligible alert arrives, it will appear here with an
+						approximate area and safety guidance.
+					</Text>
+				</Card.Content>
+			</Card>
+		</ScrollView>
+	);
+}
