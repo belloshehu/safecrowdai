@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PaperProvider, MD3DarkTheme } from "react-native-paper";
 import { ReportProvider } from "@/store/report-store";
+import { AuthProvider } from "@/store/auth-store";
 const queryClient = new QueryClient();
 const theme = {
 	...MD3DarkTheme,
@@ -23,16 +24,18 @@ export default function Layout() {
 	return (
 		<QueryClientProvider client={queryClient}>
 			<PaperProvider theme={theme}>
-				<ReportProvider>
+				<AuthProvider>
+					<ReportProvider>
 					<Stack
 						screenOptions={{
 							headerStyle: { backgroundColor: "#000000" },
 							headerTintColor: "#FFFFFF",
 							contentStyle: { backgroundColor: "#000000" },
 						}}
-						initialRouteName="report"
+							initialRouteName="login"
 					>
 						<Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+						<Stack.Screen name="login" options={{ title: "Sign in", headerShown: false }} />
 						<Stack.Screen
 							name="report"
 							options={{ title: "Report incident" }}
@@ -50,7 +53,8 @@ export default function Layout() {
 							options={{ title: "Incident report" }}
 						/>
 					</Stack>
-				</ReportProvider>
+					</ReportProvider>
+				</AuthProvider>
 			</PaperProvider>
 		</QueryClientProvider>
 	);

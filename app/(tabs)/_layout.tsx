@@ -1,5 +1,8 @@
 import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import type { SFSymbol } from "sf-symbols-typescript";
+import { Redirect } from "expo-router";
+import { ActivityIndicator, View } from "react-native";
+import { useAuth } from "@/store/auth-store";
 
 function TabItem({
 	name,
@@ -21,6 +24,11 @@ function TabItem({
 }
 
 export default function TabLayout() {
+	const { user, loading } = useAuth();
+	if (loading) {
+		return <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#000000" }}><ActivityIndicator color="#70E0B5" /></View>;
+	}
+	if (!user) return <Redirect href="/login" />;
 	return (
 		<NativeTabs
 			backgroundColor={null}
