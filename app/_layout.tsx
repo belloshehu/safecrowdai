@@ -41,6 +41,7 @@ export default function Layout() {
 							/>
 							<Stack.Screen name="report" options={{ title: "Safety report" }} />
 							<Stack.Screen name="my-reports" options={{ title: "My reports" }} />
+							<Stack.Screen name="report-details" options={{ title: "Report details" }} />
 							<Stack.Screen name="(tabs)" options={{ headerShown: false }} />
 							<Stack.Screen
 								name="login"

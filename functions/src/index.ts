@@ -59,6 +59,12 @@ function locationCell(latitude: number, longitude: number) {
 	)}`;
 }
 
+function coarseAreaFromCell(cell: string) {
+	const [latitudeCell, longitudeCell] = cell.split("_").map(Number);
+	if (!Number.isInteger(latitudeCell) || !Number.isInteger(longitudeCell)) return null;
+	return { latitude: latitudeCell / 50 - 90 + 0.01, longitude: longitudeCell / 50 - 180 + 0.01, radiusMeters: 1600 };
+}
+
 function assertReport(value: unknown): asserts value is SubmittedReport {
 	const report = value as Partial<SubmittedReport> | undefined;
 	if (
@@ -240,6 +246,7 @@ export const fanOutNearbyReport = onValueCreated(
 			guidance: report.guidance,
 			locationLabel:
 				report.location?.approximateLabel ?? "Approximate nearby area",
+			coarseArea: coarseAreaFromCell(report.locationCell),
 			createdAt: report.createdAt,
 			status: report.status,
 		};

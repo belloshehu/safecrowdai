@@ -21,6 +21,12 @@ function isRegistered(auth) {
 function locationCell(latitude, longitude) {
     return `${Math.floor((latitude + 90) * 50)}_${Math.floor((longitude + 180) * 50)}`;
 }
+function coarseAreaFromCell(cell) {
+    const [latitudeCell, longitudeCell] = cell.split("_").map(Number);
+    if (!Number.isInteger(latitudeCell) || !Number.isInteger(longitudeCell))
+        return null;
+    return { latitude: latitudeCell / 50 - 90 + 0.01, longitude: longitudeCell / 50 - 180 + 0.01, radiusMeters: 1600 };
+}
 function assertReport(value) {
     const report = value;
     if (!report ||
@@ -140,6 +146,7 @@ exports.fanOutNearbyReport = (0, database_2.onValueCreated)({ ref: "/reportsByUs
         risk: report.risk,
         guidance: report.guidance,
         locationLabel: report.location?.approximateLabel ?? "Approximate nearby area",
+        coarseArea: coarseAreaFromCell(report.locationCell),
         createdAt: report.createdAt,
         status: report.status,
     };

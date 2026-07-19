@@ -1,82 +1,57 @@
-import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
-import type { SFSymbol } from "sf-symbols-typescript";
-import { Redirect } from "expo-router";
 import { ActivityIndicator, View } from "react-native";
+import { Redirect, Tabs } from "expo-router";
+import { Icon } from "react-native-paper";
 import { useAuth } from "@/store/auth-store";
-
-function TabItem({
-	name,
-	label,
-	icon,
-	selectedIcon,
-}: {
-	name: string;
-	label: string;
-	icon: SFSymbol;
-	selectedIcon: SFSymbol;
-}) {
-	return (
-		<NativeTabs.Trigger name={name}>
-			<Label>{label}</Label>
-			<Icon sf={{ default: icon, selected: selectedIcon }} />
-		</NativeTabs.Trigger>
-	);
-}
 
 export default function TabLayout() {
 	const { user, loading } = useAuth();
 	if (loading) {
 		return (
-			<View
-				style={{
-					flex: 1,
-					justifyContent: "center",
-					alignItems: "center",
-					backgroundColor: "#000000",
-				}}
-			>
+			<View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#000000" }}>
 				<ActivityIndicator color="#70E0B5" />
 			</View>
 		);
 	}
 	if (!user) return <Redirect href="/login" />;
+
 	return (
-		<NativeTabs
-			backgroundColor={null}
-			blurEffect="systemChromeMaterialDark"
-			tintColor="#70E0B5"
-			iconColor={{ default: "#AAB9B1", selected: "#70E0B5" }}
-			labelStyle={{
-				default: { color: "#AAB9B1", fontSize: 11 },
-				selected: { color: "#70E0B5", fontSize: 11, fontWeight: "700" },
+		<Tabs
+			screenOptions={{
+				headerStyle: { backgroundColor: "#000000" },
+				headerTintColor: "#FFFFFF",
+				tabBarActiveTintColor: "#70E0B5",
+				tabBarInactiveTintColor: "#AAB9B1",
+				tabBarStyle: { backgroundColor: "#121614", borderTopColor: "#2E3A34" },
 			}}
-			minimizeBehavior="onScrollDown"
-			shadowColor="#000000"
 		>
-			<TabItem
+			<Tabs.Screen
 				name="index"
-				label="Home"
-				icon="house"
-				selectedIcon="house.fill"
+				options={{
+					title: "Home",
+					tabBarIcon: ({ color, size }) => <Icon source="home" color={color} size={size} />,
+				}}
 			/>
-			<TabItem
+			<Tabs.Screen
 				name="community"
-				label="Community"
-				icon="person.3"
-				selectedIcon="person.3.fill"
+				options={{
+					title: "Community",
+					tabBarIcon: ({ color, size }) => <Icon source="account-group" color={color} size={size} />,
+				}}
 			/>
-			<TabItem
+			<Tabs.Screen
 				name="alerts"
-				label="Alerts"
-				icon="bell"
-				selectedIcon="bell.fill"
+				options={{
+					title: "Alerts",
+					tabBarIcon: ({ color, size }) => <Icon source="bell" color={color} size={size} />,
+				}}
 			/>
-			<TabItem
+			<Tabs.Screen
 				name="profile"
-				label="Profile"
-				icon="person.crop.circle"
-				selectedIcon="person.crop.circle.fill"
+				options={{
+					title: "Profile",
+					tabBarIcon: ({ color, size }) => <Icon source="account-circle" color={color} size={size} />,
+				}}
 			/>
-		</NativeTabs>
+		</Tabs>
 	);
 }

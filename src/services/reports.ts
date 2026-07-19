@@ -6,6 +6,7 @@ import { firebaseDatabase, firebaseFunctions, firebaseStorage } from "@/services
 
 export type NearbyReport = Pick<IncidentReport, "id" | "facts" | "risk" | "guidance" | "createdAt" | "status"> & {
 	locationLabel: string;
+	coarseArea?: { latitude: number; longitude: number; radiusMeters: number };
 };
 
 function assertConfigured() {

@@ -8,6 +8,7 @@ import {
   signInAnonymously,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
+  updateProfile,
 } from 'firebase/auth';
 import { firebaseAuth, firebaseConfigured } from '@/services/firebase';
 
@@ -17,7 +18,7 @@ type AuthStore = {
   configured: boolean;
   isAnonymous: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string, fullName: string) => Promise<void>;
   upgradeAnonymousAccount: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
@@ -46,15 +47,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthStore>(() => ({
     user, loading, configured: firebaseConfigured, isAnonymous: Boolean(user?.isAnonymous),
     signIn: async (email, password) => { if (!firebaseAuth) throw new Error('Firebase authentication has not been configured.'); await signInWithEmailAndPassword(firebaseAuth, email.trim(), password); },
-    signUp: async (email, password) => {
+    signUp: async (email, password, fullName) => {
       if (!firebaseAuth) throw new Error('Firebase authentication has not been configured.');
       const currentUser = firebaseAuth.currentUser;
       if (currentUser?.isAnonymous) {
         await linkWithCredential(currentUser, EmailAuthProvider.credential(email.trim(), password));
+		await updateProfile(currentUser, { displayName: fullName.trim() });
 		await currentUser.getIdToken(true);
         return;
       }
-      await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+      const credential = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+      await updateProfile(credential.user, { displayName: fullName.trim() });
     },
     upgradeAnonymousAccount: async (email, password) => {
       if (!firebaseAuth?.currentUser?.isAnonymous) throw new Error('There is no anonymous account to upgrade.');

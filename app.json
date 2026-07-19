@@ -25,6 +25,14 @@
 					"microphonePermission": "Allow SafeCrowd to transcribe a voice report on this device.",
 					"speechRecognitionPermission": "Allow SafeCrowd to convert your voice report into text on this device."
 				}
+			],
+			[
+				"expo-maps",
+
+				{
+					"requestLocationPermission": true,
+					"locationPermission": "Allow $(PRODUCT_NAME) to use your location"
+				}
 			]
 		],
 		"android": {

@@ -1,4 +1,5 @@
 import { ScrollView, View } from "react-native";
+import { router } from "expo-router";
 import { ActivityIndicator, Card, Chip, Divider, Text } from "react-native-paper";
 import { useAuth } from "@/store/auth-store";
 import { useReportStore } from "@/store/report-store";
@@ -41,7 +42,7 @@ export default function MyReportsScreen() {
 				</Card>
 			) : (
 				submitted.map((report) => (
-					<Card key={report.id}>
+					<Card key={report.id} onPress={() => router.push({ pathname: "/report-details", params: { reportId: report.id } })}>
 						<Card.Content style={{ gap: 10 }}>
 							<View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
 								<Text variant="titleMedium" style={{ flex: 1 }}>
@@ -54,6 +55,7 @@ export default function MyReportsScreen() {
 							<Text>
 								Location: {report.facts.locationName ?? report.location?.approximateLabel ?? "Location withheld"}
 							</Text>
+							<Text variant="bodySmall">Tap to view this private report and map.</Text>
 						</Card.Content>
 					</Card>
 				))

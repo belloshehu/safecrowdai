@@ -9,6 +9,8 @@ export default function LoginScreen() {
 	const { configured, isAnonymous, signIn, signUp, user } = useAuth();
 	const isUpgrade = mode === "upgrade" && isAnonymous;
 	const [isSignUp, setIsSignUp] = useState(isUpgrade);
+	const [fullName, setFullName] = useState("");
+	const [phoneNumber, setPhoneNumber] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [loading, setLoading] = useState(false);
@@ -28,10 +30,14 @@ export default function LoginScreen() {
 			setError("Enter a valid email address and a password with at least 6 characters.");
 			return;
 		}
+		if (isSignUp && (fullName.trim().length < 2 || !/^\+?[0-9\s()-]{7,20}$/.test(phoneNumber.trim()))) {
+			setError("Enter your full name and a valid phone number.");
+			return;
+		}
 		setLoading(true);
 		setError("");
 		try {
-			if (isSignUp) await signUp(email, password);
+			if (isSignUp) await signUp(email, password, fullName);
 			else await signIn(email, password);
 			router.replace("/(tabs)");
 		} catch (cause) {
@@ -66,6 +72,30 @@ export default function LoginScreen() {
 							<HelperText type="error" visible>
 								Firebase Authentication needs configuration before login can be used.
 							</HelperText>
+						) : null}
+						{isSignUp ? (
+							<>
+								<TextInput
+									autoCapitalize="words"
+									autoComplete="name"
+									label="Full name"
+									mode="outlined"
+									value={fullName}
+									onChangeText={setFullName}
+								/>
+								<TextInput
+									autoComplete="tel"
+									keyboardType="phone-pad"
+									label="Phone number"
+									mode="outlined"
+									placeholder="+234 801 234 5678"
+									value={phoneNumber}
+									onChangeText={setPhoneNumber}
+								/>
+								<HelperText type="info" visible>
+									Your phone number is not used for sign-in until phone verification is enabled.
+								</HelperText>
+							</>
 						) : null}
 						<TextInput
 							autoCapitalize="none"
