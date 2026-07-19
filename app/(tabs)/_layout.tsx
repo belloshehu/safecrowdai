@@ -26,7 +26,18 @@ function TabItem({
 export default function TabLayout() {
 	const { user, loading } = useAuth();
 	if (loading) {
-		return <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#000000" }}><ActivityIndicator color="#70E0B5" /></View>;
+		return (
+			<View
+				style={{
+					flex: 1,
+					justifyContent: "center",
+					alignItems: "center",
+					backgroundColor: "#000000",
+				}}
+			>
+				<ActivityIndicator color="#70E0B5" />
+			</View>
+		);
 	}
 	if (!user) return <Redirect href="/login" />;
 	return (

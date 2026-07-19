@@ -1,43 +1,59 @@
 {
-  "expo": {
-    "name": "SafeCrowd AI",
-    "slug": "safecrowd-ai",
-    "scheme": "safecrowd",
-    "version": "0.1.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "dark",
-    "plugins": [
-      "expo-router",
-      "expo-location",
-      "expo-notifications",
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "Allow SafeCrowd to attach evidence to your private incident report.",
-          "cameraPermission": "Allow SafeCrowd to capture evidence for your private incident report."
-        }
-      ],
-      "expo-audio"
-    ],
-    "android": {
-      "package": "com.safecrowd.ai",
-      "permissions": [
-        "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION",
-        "RECORD_AUDIO",
-        "POST_NOTIFICATIONS"
-      ]
-    },
-    "ios": {
-      "bundleIdentifier": "com.safecrowd.ai",
-      "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "SafeCrowd uses your location to help responders find an incident safely.",
-        "NSMicrophoneUsageDescription": "SafeCrowd records your voice report.",
-        "NSPhotoLibraryUsageDescription": "SafeCrowd can attach evidence to your report."
-      }
-    },
-    "web": {
-      "bundler": "metro"
-    }
-  }
+	"expo": {
+		"name": "SafeCrowd AI",
+		"slug": "safecrowd-ai",
+		"scheme": "safecrowd",
+		"version": "0.1.0",
+		"orientation": "portrait",
+		"userInterfaceStyle": "dark",
+		"icon": "./assets/icon.png",
+		"plugins": [
+			"expo-router",
+			"expo-location",
+			"expo-notifications",
+			[
+				"expo-image-picker",
+				{
+					"photosPermission": "Allow SafeCrowd to attach evidence to your private incident report.",
+					"cameraPermission": "Allow SafeCrowd to capture evidence for your private incident report."
+				}
+			],
+			"expo-audio",
+			[
+				"expo-speech-recognition",
+				{
+					"microphonePermission": "Allow SafeCrowd to transcribe a voice report on this device.",
+					"speechRecognitionPermission": "Allow SafeCrowd to convert your voice report into text on this device."
+				}
+			]
+		],
+		"android": {
+			"package": "com.safecrowd.ai",
+			"permissions": [
+				"android.permission.ACCESS_COARSE_LOCATION",
+				"android.permission.ACCESS_FINE_LOCATION",
+				"android.permission.RECORD_AUDIO",
+				"android.permission.POST_NOTIFICATIONS",
+				"android.permission.MODIFY_AUDIO_SETTINGS"
+			]
+		},
+		"ios": {
+			"bundleIdentifier": "com.safecrowd.ai",
+			"infoPlist": {
+				"NSLocationWhenInUseUsageDescription": "SafeCrowd uses your location to help responders find an incident safely.",
+				"NSMicrophoneUsageDescription": "Allow SafeCrowd to transcribe a voice report on this device.",
+				"NSSpeechRecognitionUsageDescription": "Allow SafeCrowd to convert your voice report into text on this device.",
+				"NSPhotoLibraryUsageDescription": "SafeCrowd can attach evidence to your report."
+			}
+		},
+		"web": {
+			"bundler": "metro"
+		},
+		"extra": {
+			"router": {},
+			"eas": {
+				"projectId": "6037b7e0-0317-4ede-988b-168d0abaf44a"
+			}
+		}
+	}
 }

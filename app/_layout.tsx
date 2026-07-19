@@ -26,33 +26,36 @@ export default function Layout() {
 			<PaperProvider theme={theme}>
 				<AuthProvider>
 					<ReportProvider>
-					<Stack
-						screenOptions={{
-							headerStyle: { backgroundColor: "#000000" },
-							headerTintColor: "#FFFFFF",
-							contentStyle: { backgroundColor: "#000000" },
-						}}
-							initialRouteName="login"
-					>
-						<Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-						<Stack.Screen name="login" options={{ title: "Sign in", headerShown: false }} />
-						<Stack.Screen
-							name="report"
-							options={{ title: "Report incident" }}
-						/>
-						<Stack.Screen
-							name="analysis"
-							options={{ title: "Safety assessment" }}
-						/>
-						<Stack.Screen
-							name="follow-up"
-							options={{ title: "Important question" }}
-						/>
-						<Stack.Screen
-							name="report-summary"
-							options={{ title: "Incident report" }}
-						/>
-					</Stack>
+						<Stack
+							screenOptions={{
+								headerStyle: { backgroundColor: "#000000" },
+								headerTintColor: "#FFFFFF",
+								contentStyle: { backgroundColor: "#000000" },
+							}}
+						>
+							<Stack.Screen
+								name="index"
+								options={{ title: "Report incident" }}
+							/>
+							<Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+							<Stack.Screen
+								name="login"
+								options={{ title: "Sign in", headerShown: false }}
+							/>
+
+							<Stack.Screen
+								name="analysis"
+								options={{ title: "Safety assessment" }}
+							/>
+							<Stack.Screen
+								name="follow-up"
+								options={{ title: "Important question" }}
+							/>
+							<Stack.Screen
+								name="report-summary"
+								options={{ title: "Incident report" }}
+							/>
+						</Stack>
 					</ReportProvider>
 				</AuthProvider>
 			</PaperProvider>
