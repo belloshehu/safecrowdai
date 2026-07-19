@@ -1,7 +1,23 @@
+import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
+import { router } from "expo-router";
 import { Button, Card, Chip, Text } from "react-native-paper";
+import { subscribeToNearbyReports, type NearbyReport } from "@/services/reports";
+import { useAuth } from "@/store/auth-store";
 
 export default function CommunityScreen() {
+	const { user, isAnonymous, configured } = useAuth();
+	const [reports, setReports] = useState<NearbyReport[]>([]);
+	useEffect(() => {
+		if (!user || isAnonymous || !configured) return;
+		return subscribeToNearbyReports(user.uid, setReports);
+	}, [configured, isAnonymous, user?.uid]);
+	if (isAnonymous) return (
+		<ScrollView style={{ backgroundColor: "#000000" }} contentContainerStyle={{ padding: 20, gap: 16 }}>
+			<Text variant="headlineSmall">Your safety community</Text>
+			<Card><Card.Content style={{ gap: 12 }}><Chip icon="lock">Account required</Chip><Text variant="titleMedium">Create an account to see nearby reports</Text><Text>Your anonymous report stays private. Create an account to receive community updates without losing it.</Text><Button mode="contained" onPress={() => router.push("/login?mode=upgrade")}>Create account</Button></Card.Content></Card>
+		</ScrollView>
+	);
 	return (
 		<ScrollView
 			style={{ backgroundColor: "#000000" }}
@@ -35,6 +51,10 @@ export default function CommunityScreen() {
 					</Text>
 				</Card.Content>
 			</Card>
+			<Text variant="titleMedium">Reports near you</Text>
+			{reports.length ? reports.map((report) => (
+				<Card key={report.id}><Card.Content style={{ gap: 6 }}><Chip>{report.risk.level} · {report.risk.score}/100</Chip><Text variant="titleMedium">{report.facts.incidentType}</Text><Text>{report.locationLabel}</Text><Text>{report.facts.summary}</Text></Card.Content></Card>
+			)) : <Text>There are no nearby reports to show yet.</Text>}
 		</ScrollView>
 	);
 }

@@ -13,11 +13,15 @@ import {
 	Text,
 } from "react-native-paper";
 import { useReportStore } from "@/store/report-store";
+import { useAuth } from "@/store/auth-store";
 export default function Summary() {
 	const { report, setReport, submit } = useReportStore();
+	const { isAnonymous, configured } = useAuth();
 	const [isSpeaking, setIsSpeaking] = useState(false);
 	const [isEvidencePromptVisible, setIsEvidencePromptVisible] = useState(false);
+	const [isAccountPromptVisible, setIsAccountPromptVisible] = useState(false);
 	const [isPickingEvidence, setIsPickingEvidence] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [evidenceError, setEvidenceError] = useState("");
 	if (!report) {
 		router.replace("/");
@@ -52,10 +56,33 @@ export default function Summary() {
 			onError: () => setIsSpeaking(false),
 		});
 	}
-	function submitReport() {
+	async function submitReport() {
 		setIsEvidencePromptVisible(false);
-		submit();
-		router.replace("/");
+		setIsSubmitting(true);
+		try {
+			await submit();
+		} catch (cause) {
+			setEvidenceError(
+				cause instanceof Error ? cause.message : "Unable to submit your report. Please try again."
+			);
+			setIsEvidencePromptVisible(true);
+			return;
+		} finally {
+			setIsSubmitting(false);
+		}
+		if (isAnonymous) {
+			setIsAccountPromptVisible(true);
+			return;
+		}
+		router.replace("/(tabs)");
+	}
+	function maybeLater() {
+		setIsAccountPromptVisible(false);
+		router.replace("/(tabs)");
+	}
+	function createAccount() {
+		setIsAccountPromptVisible(false);
+		router.push("/login?mode=upgrade");
 	}
 	function attachEvidence(asset: ImagePicker.ImagePickerAsset) {
 		const type = asset.type === "video" ? "video" : "image";
@@ -242,10 +269,32 @@ export default function Summary() {
 					<Dialog.Actions>
 						<Button
 							mode="contained"
-							disabled={isPickingEvidence}
+							disabled={isPickingEvidence || isSubmitting}
 							onPress={submitReport}
 						>
-							{report.evidence[0] ? "Submit report" : "Skip and submit"}
+							{isSubmitting ? "Submitting…" : report.evidence[0] ? "Submit report" : "Skip and submit"}
+						</Button>
+					</Dialog.Actions>
+				</Dialog>
+				<Dialog visible={isAccountPromptVisible} dismissable={false}>
+					<Dialog.Title>Help us keep your community safe</Dialog.Title>
+					<Dialog.Content>
+						<Text>
+							Create an account to keep your report connected to you without
+							losing the anonymous report you just submitted.
+						</Text>
+						<Text style={{ marginTop: 14 }}>
+							• Track your reports{"\n"}
+							• Receive updates{"\n"}
+							• Verify nearby incidents{"\n"}
+							• Build your community reputation{"\n"}
+							• Become a verified community responder
+						</Text>
+					</Dialog.Content>
+					<Dialog.Actions>
+						<Button onPress={maybeLater}>Maybe Later</Button>
+						<Button mode="contained" onPress={createAccount}>
+							Create Account
 						</Button>
 					</Dialog.Actions>
 				</Dialog>

@@ -1,0 +1,18 @@
+{
+	"rules": {
+		".read": false,
+		".write": false,
+		"reportsByUser": {
+			"$uid": {
+				".read": "auth != null && auth.uid === $uid"
+			}
+		},
+		"nearbyReports": {
+			"$uid": {
+				".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider !== 'anonymous'"
+			}
+		},
+		"devices": { ".read": false, ".write": false },
+		"locationDevices": { ".read": false, ".write": false }
+	}
+}

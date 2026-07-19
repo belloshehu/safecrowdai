@@ -19,7 +19,7 @@ export type RiskAssessment = z.infer<typeof RiskAssessmentSchema>;
 export const EvidenceSchema = z.object({ id: z.string(), uri: z.string(), type: z.enum(['image', 'video', 'audio']), name: z.string() });
 export type Evidence = z.infer<typeof EvidenceSchema>;
 export const IncidentReportSchema = z.object({
-  id: z.string(), transcript: z.string(), facts: IncidentFactsSchema, risk: RiskAssessmentSchema,
+  id: z.string(), reporterUid: z.string(), transcript: z.string(), facts: IncidentFactsSchema, risk: RiskAssessmentSchema,
   guidance: SafetyGuidanceSchema, followUpQuestions: z.array(FollowUpQuestionSchema),
   location: z.object({ latitude: z.number(), longitude: z.number(), approximateLabel: z.string() }).nullable(),
   evidence: z.array(EvidenceSchema), status: z.enum(['draft', 'submitted', 'alerted', 'accepted', 'resolved']), createdAt: z.string()

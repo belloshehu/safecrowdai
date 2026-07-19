@@ -46,7 +46,7 @@ export default function Home() {
 			<Divider />
 			<Text variant="titleMedium">Recent reports</Text>
 			{submitted.length === 0 ? (
-				<Text>No reports submitted on this device.</Text>
+				<Text>No reports submitted from this account yet.</Text>
 			) : (
 				submitted.map((report) => (
 					<Card key={report.id} onPress={() => router.push("/report-summary")}>

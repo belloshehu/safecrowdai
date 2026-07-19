@@ -40,7 +40,7 @@ export default function ReportScreen() {
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState("");
 	const { setReport } = useReportStore();
-	const { user } = useAuth();
+	const { configured, loading: authLoading, user } = useAuth();
 	const player = useAudioPlayer();
 	const playerStatus = useAudioPlayerStatus(player);
 	const finalizedTranscriptRef = useRef("");
@@ -67,17 +67,20 @@ export default function ReportScreen() {
 	}, [isListening]);
 
 	useEffect(() => {
-		const subscription = player.addListener("playbackStatusUpdate", (status) => {
-			if (!status.didJustFinish) return;
-			const nextIndex = replayIndexRef.current + 1;
-			if (nextIndex >= voiceSegmentUrisRef.current.length) {
-				setIsReplayingVoice(false);
-				return;
+		const subscription = player.addListener(
+			"playbackStatusUpdate",
+			(status) => {
+				if (!status.didJustFinish) return;
+				const nextIndex = replayIndexRef.current + 1;
+				if (nextIndex >= voiceSegmentUrisRef.current.length) {
+					setIsReplayingVoice(false);
+					return;
+				}
+				replayIndexRef.current = nextIndex;
+				player.replace(voiceSegmentUrisRef.current[nextIndex]);
+				player.play();
 			}
-			replayIndexRef.current = nextIndex;
-			player.replace(voiceSegmentUrisRef.current[nextIndex]);
-			player.play();
-		});
+		);
 		return () => subscription.remove();
 	}, [player]);
 
@@ -236,6 +239,14 @@ export default function ReportScreen() {
 			setError("Speak or type a message before analysis.");
 			return;
 		}
+		if (authLoading) {
+			setError("Preparing your secure report identity. Please try again in a moment.");
+			return;
+		}
+		if (configured && !user) {
+			setError("Unable to create a secure anonymous identity. Please try again.");
+			return;
+		}
 		setLoading(true);
 		setError("");
 		try {
@@ -252,6 +263,7 @@ export default function ReportScreen() {
 			const risk = assessRisk(result.facts);
 			setReport({
 				id: `report_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+				reporterUid: user?.uid ?? `local_${Date.now()}`,
 				transcript,
 				facts: result.facts,
 				risk,
@@ -325,7 +337,9 @@ export default function ReportScreen() {
 										disabled={isStarting}
 										onPress={pauseListening}
 									>
-										{isStarting ? "Starting transcription…" : "Pause transcription"}
+										{isStarting
+											? "Starting transcription…"
+											: "Pause transcription"}
 									</Button>
 								) : (
 									<Button
@@ -333,15 +347,13 @@ export default function ReportScreen() {
 										icon={isPaused ? "play" : "microphone"}
 										onPress={startListening}
 									>
-										{isPaused ? "Resume transcription" : "Start live transcription"}
+										{isPaused
+											? "Resume transcription"
+											: "Start live transcription"}
 									</Button>
 								)}
 								{(isListening || isPaused) && (
-									<Button
-										mode="outlined"
-										icon="stop"
-										onPress={stopListening}
-									>
+									<Button mode="outlined" icon="stop" onPress={stopListening}>
 										Stop transcription
 									</Button>
 								)}
@@ -351,7 +363,9 @@ export default function ReportScreen() {
 										icon={isReplayingVoice ? "pause-circle" : "play-circle"}
 										onPress={replayVoiceMessage}
 									>
-										{isReplayingVoice ? "Pause voice replay" : "Replay voice message"}
+										{isReplayingVoice
+											? "Pause voice replay"
+											: "Replay voice message"}
 									</Button>
 								)}
 								<Text variant="labelLarge">
@@ -387,8 +401,8 @@ export default function ReportScreen() {
 						<TextInput
 							multiline
 							numberOfLines={4}
-						value={text}
-						onChangeText={updateText}
+							value={text}
+							onChangeText={updateText}
 							placeholder="A crowd of about 30 people is gathering near Mile One Market..."
 							mode="outlined"
 							style={{ minHeight: 116, textAlignVertical: "top" }}
@@ -409,12 +423,12 @@ export default function ReportScreen() {
 					{loading ? "Analyzing with GPT-5.6…" : "Analyze safely with GPT-5.6"}
 				</Button>
 			</ScrollView>
-			<FAB
+			{/* <FAB
 				icon={user ? "view-dashboard" : "login"}
 				label={user ? "Open community" : "Sign in"}
 				style={{ position: "absolute", right: 16, bottom: 16 }}
 				onPress={() => router.push(user ? "/(tabs)" : "/login")}
-			/>
+			/> */}
 		</View>
 	);
 }

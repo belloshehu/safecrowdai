@@ -1,5 +1,8 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import { getDatabase } from "firebase/database";
+import { getFunctions } from "firebase/functions";
+import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
 	apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -8,6 +11,7 @@ const firebaseConfig = {
 	storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
 	messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
 	appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+	databaseURL: process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL,
 };
 
 export const firebaseConfigured = Boolean(
@@ -19,3 +23,7 @@ const app = firebaseConfigured
 		: initializeApp(firebaseConfig)
 	: null;
 export const firebaseAuth = app ? getAuth(app) : null;
+export const firebaseDatabase =
+	app && firebaseConfig.databaseURL ? getDatabase(app) : null;
+export const firebaseStorage = app ? getStorage(app) : null;
+export const firebaseFunctions = app ? getFunctions(app, "us-central1") : null;

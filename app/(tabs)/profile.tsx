@@ -1,13 +1,29 @@
 import { ScrollView } from "react-native";
 import { router } from "expo-router";
 import { Avatar, Button, Card, List, Text } from "react-native-paper";
+import { useState } from "react";
 import { useAuth } from "@/store/auth-store";
+import { disableNearbyAlerts, registerForNearbyAlerts } from "@/services/nearby";
 
 export default function ProfileScreen() {
-	const { user, signOut } = useAuth();
+	const { user, signOut, isAnonymous } = useAuth();
+	const [alertMessage, setAlertMessage] = useState("");
+	const [alertsLoading, setAlertsLoading] = useState(false);
 	async function leave() {
 		await signOut();
 		router.replace("/login");
+	}
+	async function enableAlerts() {
+		setAlertsLoading(true); setAlertMessage("");
+		try { await registerForNearbyAlerts(); setAlertMessage("Nearby safety alerts are enabled for your approximate area."); }
+		catch (cause) { setAlertMessage(cause instanceof Error ? cause.message : "Unable to enable alerts."); }
+		finally { setAlertsLoading(false); }
+	}
+	async function disableAlerts() {
+		setAlertsLoading(true); setAlertMessage("");
+		try { await disableNearbyAlerts(); setAlertMessage("Nearby safety alerts are disabled on this device."); }
+		catch { setAlertMessage("Unable to disable alerts right now."); }
+		finally { setAlertsLoading(false); }
 	}
 	return (
 		<ScrollView
@@ -22,6 +38,7 @@ export default function ProfileScreen() {
 						Sign in to protect your reports across devices and join a verified
 						responder community.
 					</Text>
+					{isAnonymous ? <Button mode="contained" onPress={() => router.push("/login?mode=upgrade")}>Create account</Button> : <><Button mode="contained" loading={alertsLoading} disabled={alertsLoading} icon="bell" onPress={enableAlerts}>Enable nearby alerts</Button><Button mode="text" disabled={alertsLoading} onPress={disableAlerts}>Disable alerts on this device</Button>{alertMessage ? <Text>{alertMessage}</Text> : null}</>}
 					<Button mode="outlined" onPress={leave}>Sign out</Button>
 				</Card.Content>
 			</Card>

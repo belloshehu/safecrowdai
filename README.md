@@ -7,7 +7,9 @@ SafeCrowd is a safety-first Expo MVP for reporting potential crowd violence befo
 - A guided witness-report flow with on-device live speech recognition, editable transcript, optional location capture, deterministic risk assessment, adaptive follow-up screens, report generation, report text-to-speech, and native sharing. Audio is not sent to a transcription server.
 - A local deterministic intelligence fallback so the demo works without cloud credentials.
 - A production-shaped Firebase Functions service that sends the device-generated transcript to `gpt-5.6` through the OpenAI Responses API with a strict JSON schema.
-- Firestore and Storage security-rule foundations, including report ownership and verified-responder acceptance restrictions.
+- Firebase Authentication-backed anonymous reporting that preserves a report UID when the user upgrades their account.
+- Realtime Database report persistence: reporters see their own reports, while registered users receive a server-fanned-out, redacted nearby feed. Anonymous users cannot read that feed.
+- Private evidence uploads to Firebase Storage, plus opt-in Expo push notifications for registered users in the same coarse location cell.
 
 ## Run the app
 
@@ -18,7 +20,7 @@ npx expo start
 
 Voice recognition needs a custom development build because it uses the device's native speech-recognition service; it does not run in Expo Go. Install an offline English speech model on Android when prompted.
 
-The primary demo works immediately in mock mode. To call the deployed GPT-5.6 function, copy `.env.example` to `.env` and set `EXPO_PUBLIC_INTELLIGENCE_ENDPOINT` to the deployed callable endpoint.
+The primary demo works immediately in mock mode. To enable report persistence, copy `.env.example` to `.env`, set the Firebase values (including `EXPO_PUBLIC_FIREBASE_DATABASE_URL`), and enable Anonymous and Email/Password sign-in providers in Firebase Authentication.
 
 ## Configure the live AI backend
 
@@ -27,10 +29,12 @@ cd functions
 npm install
 firebase functions:secrets:set OPENAI_API_KEY
 npm run build
-firebase deploy --only functions,firestore,storage
+firebase deploy --only functions,database,firestore,storage
 ```
 
 Never expose `OPENAI_API_KEY` in Expo environment variables. The function validates the model result with Zod before returning it to the mobile app.
+
+For nearby alerts, configure Android FCM credentials and iOS APNs credentials with EAS, then create and install a development build. Push notifications are not available in Expo Go on Android. In the app, a registered user enables alerts from Profile and grants notification plus foreground-location access; only a coarse cell is saved for matching.
 
 ## Demo script
 

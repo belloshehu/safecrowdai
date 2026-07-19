@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PaperProvider, MD3DarkTheme } from "react-native-paper";
 import { ReportProvider } from "@/store/report-store";
 import { AuthProvider } from "@/store/auth-store";
+import { PushNotificationHandler } from "@/components/push-notification-handler";
 const queryClient = new QueryClient();
 const theme = {
 	...MD3DarkTheme,
@@ -26,6 +27,7 @@ export default function Layout() {
 			<PaperProvider theme={theme}>
 				<AuthProvider>
 					<ReportProvider>
+						<PushNotificationHandler />
 						<Stack
 							screenOptions={{
 								headerStyle: { backgroundColor: "#000000" },
@@ -35,8 +37,10 @@ export default function Layout() {
 						>
 							<Stack.Screen
 								name="index"
-								options={{ title: "Report incident" }}
+								options={{ headerShown: false }}
 							/>
+							<Stack.Screen name="report" options={{ title: "Safety report" }} />
+							<Stack.Screen name="my-reports" options={{ title: "My reports" }} />
 							<Stack.Screen name="(tabs)" options={{ headerShown: false }} />
 							<Stack.Screen
 								name="login"
