@@ -46,6 +46,14 @@ export default function TabLayout() {
 				}}
 			/>
 			<Tabs.Screen
+				name="reports"
+				options={{
+					title: "Reports",
+					headerShown: false,
+					tabBarIcon: ({ color, size }) => <Icon source="file-document-outline" color={color} size={size} />,
+				}}
+			/>
+			<Tabs.Screen
 				name="profile"
 				options={{
 					title: "Profile",

@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { ActivityIndicator, Card, Chip, Divider, Text } from "react-native-paper";
 import { useAuth } from "@/store/auth-store";
 import { useReportStore } from "@/store/report-store";
+import { ScreenEntrance } from "@/components/screen-entrance";
 
 function formatSubmittedAt(value: string) {
 	const date = new Date(value);
@@ -15,14 +16,14 @@ export default function MyReportsScreen() {
 
 	if (authLoading) {
 		return (
-			<View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#000000" }}>
+			<ScreenEntrance><View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#000000" }}>
 				<ActivityIndicator />
-			</View>
+			</View></ScreenEntrance>
 		);
 	}
 
 	return (
-		<ScrollView
+		<ScreenEntrance><ScrollView
 			style={{ backgroundColor: "#000000" }}
 			contentContainerStyle={{ padding: 20, gap: 16 }}
 		>
@@ -60,6 +61,6 @@ export default function MyReportsScreen() {
 					</Card>
 				))
 			)}
-		</ScrollView>
+		</ScrollView></ScreenEntrance>
 	);
 }

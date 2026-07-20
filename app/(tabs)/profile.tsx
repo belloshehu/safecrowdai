@@ -4,6 +4,7 @@ import { Avatar, Button, Card, List, Text } from "react-native-paper";
 import { useState } from "react";
 import { useAuth } from "@/store/auth-store";
 import { disableNearbyAlerts, registerForNearbyAlerts } from "@/services/nearby";
+import { ScreenEntrance } from "@/components/screen-entrance";
 
 export default function ProfileScreen() {
 	const { user, signOut, isAnonymous } = useAuth();
@@ -26,7 +27,7 @@ export default function ProfileScreen() {
 		finally { setAlertsLoading(false); }
 	}
 	return (
-		<ScrollView
+		<ScreenEntrance><ScrollView
 			style={{ backgroundColor: "#000000" }}
 			contentContainerStyle={{ padding: 20, gap: 16 }}
 		>
@@ -59,6 +60,6 @@ export default function ProfileScreen() {
 					left={(props) => <List.Icon {...props} icon="shield-lock" />}
 				/>
 			</Card>
-		</ScrollView>
+		</ScrollView></ScreenEntrance>
 	);
 }

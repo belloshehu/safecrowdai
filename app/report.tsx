@@ -20,6 +20,7 @@ import { analyzeIncident } from "@/services/intelligence";
 import { assessRisk } from "@/services/risk-engine";
 import { useReportStore } from "@/store/report-store";
 import { useAuth } from "@/store/auth-store";
+import { ScreenEntrance } from "@/components/screen-entrance";
 
 const formatTime = (milliseconds: number) =>
 	`${Math.floor(milliseconds / 60000)
@@ -285,7 +286,7 @@ export default function ReportScreen() {
 	}
 
 	return (
-		<View style={{ flex: 1, backgroundColor: "#000000" }}>
+		<ScreenEntrance><View style={{ flex: 1, backgroundColor: "#000000" }}>
 			<ScrollView
 				style={{ backgroundColor: "#000000" }}
 				contentContainerStyle={{ padding: 20, paddingBottom: 104, gap: 12 }}
@@ -429,6 +430,6 @@ export default function ReportScreen() {
 				style={{ position: "absolute", right: 16, bottom: 16 }}
 				onPress={() => router.push(user ? "/(tabs)" : "/login")}
 			/> */}
-		</View>
+		</View></ScreenEntrance>
 	);
 }

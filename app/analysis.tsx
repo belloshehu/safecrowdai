@@ -2,6 +2,7 @@ import { ScrollView, View } from "react-native";
 import { router } from "expo-router";
 import { Button, Card, Chip, List, Text } from "react-native-paper";
 import { useReportStore } from "@/store/report-store";
+import { ScreenEntrance } from "@/components/screen-entrance";
 const colors = {
 	LOW: "#70E0B5",
 	MEDIUM: "#FFD166",
@@ -16,7 +17,7 @@ export default function Analysis() {
 	}
 	const more = report.followUpQuestions.length > 0;
 	return (
-		<ScrollView
+		<ScreenEntrance><ScrollView
 			style={{ backgroundColor: "#000000" }}
 			contentContainerStyle={{ padding: 20, gap: 16 }}
 		>
@@ -71,6 +72,6 @@ export default function Analysis() {
 			>
 				{more ? "Answer one important question" : "View report"}
 			</Button>
-		</ScrollView>
+		</ScrollView></ScreenEntrance>
 	);
 }

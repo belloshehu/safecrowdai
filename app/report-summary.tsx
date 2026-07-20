@@ -14,6 +14,7 @@ import {
 } from "react-native-paper";
 import { useReportStore } from "@/store/report-store";
 import { useAuth } from "@/store/auth-store";
+import { ScreenEntrance } from "@/components/screen-entrance";
 export default function Summary() {
 	const { report, setReport, submit } = useReportStore();
 	const { isAnonymous, configured } = useAuth();
@@ -157,7 +158,7 @@ export default function Summary() {
 		setEvidenceError("");
 	}
 	return (
-		<>
+		<ScreenEntrance>
 			<ScrollView
 				style={{ backgroundColor: "#000000" }}
 				contentContainerStyle={{ padding: 20, gap: 16 }}
@@ -299,6 +300,6 @@ export default function Summary() {
 					</Dialog.Actions>
 				</Dialog>
 			</Portal>
-		</>
+		</ScreenEntrance>
 	);
 }

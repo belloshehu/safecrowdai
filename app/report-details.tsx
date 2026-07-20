@@ -4,6 +4,7 @@ import { Button, Card, Chip, Text } from "react-native-paper";
 import { PrivateReportMap } from "@/components/private-report-map";
 import { useAuth } from "@/store/auth-store";
 import { useReportStore } from "@/store/report-store";
+import { ScreenEntrance } from "@/components/screen-entrance";
 
 function formatSubmittedAt(value: string) {
 	const date = new Date(value);
@@ -18,16 +19,16 @@ export default function ReportDetailsScreen() {
 
 	if (!report) {
 		return (
-			<ScrollView style={{ backgroundColor: "#000000" }} contentContainerStyle={{ padding: 20, gap: 16 }}>
+			<ScreenEntrance><ScrollView style={{ backgroundColor: "#000000" }} contentContainerStyle={{ padding: 20, gap: 16 }}>
 				<Text variant="headlineSmall">Report unavailable</Text>
 				<Text>This report could not be found in your private report history.</Text>
 				<Button mode="contained" onPress={() => router.replace("/my-reports")}>View my reports</Button>
-			</ScrollView>
+			</ScrollView></ScreenEntrance>
 		);
 	}
 
 	return (
-		<ScrollView style={{ backgroundColor: "#000000" }} contentContainerStyle={{ padding: 20, gap: 16 }}>
+		<ScreenEntrance><ScrollView style={{ backgroundColor: "#000000" }} contentContainerStyle={{ padding: 20, gap: 16 }}>
 			<Chip>{report.risk.level} · {report.risk.score}/100</Chip>
 			<Text variant="headlineSmall">{report.facts.incidentType}</Text>
 			<Text>{report.facts.summary}</Text>
@@ -46,6 +47,6 @@ export default function ReportDetailsScreen() {
 					<Text>Risk level: {report.risk.level} · {report.risk.score}/100</Text>
 				</Card.Content>
 			</Card>
-		</ScrollView>
+		</ScrollView></ScreenEntrance>
 	);
 }

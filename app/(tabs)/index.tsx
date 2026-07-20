@@ -2,11 +2,12 @@ import { router } from "expo-router";
 import { ScrollView } from "react-native";
 import { Button, Card, Chip, Divider, Text } from "react-native-paper";
 import { useReportStore } from "@/store/report-store";
+import { ScreenEntrance } from "@/components/screen-entrance";
 
 export default function Home() {
 	const { submitted } = useReportStore();
 	return (
-		<ScrollView
+		<ScreenEntrance><ScrollView
 			style={{ backgroundColor: "#000000" }}
 			contentContainerStyle={{ padding: 20, gap: 18 }}
 		>
@@ -64,6 +65,6 @@ export default function Home() {
 					</Card>
 				))
 			)}
-		</ScrollView>
+		</ScrollView></ScreenEntrance>
 	);
 }

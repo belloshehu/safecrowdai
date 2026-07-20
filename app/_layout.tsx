@@ -30,6 +30,7 @@ export default function Layout() {
 						<PushNotificationHandler />
 						<Stack
 							screenOptions={{
+								animation: "fade_from_bottom",
 								headerStyle: { backgroundColor: "#000000" },
 								headerTintColor: "#FFFFFF",
 								contentStyle: { backgroundColor: "#000000" },

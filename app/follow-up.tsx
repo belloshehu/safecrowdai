@@ -3,6 +3,7 @@ import { ScrollView } from "react-native";
 import { router } from "expo-router";
 import { Button, Card, Text } from "react-native-paper";
 import { useReportStore } from "@/store/report-store";
+import { ScreenEntrance } from "@/components/screen-entrance";
 export default function FollowUp() {
 	const { report } = useReportStore();
 	const [index, setIndex] = useState(0);
@@ -17,7 +18,7 @@ export default function FollowUp() {
 		else setIndex(index + 1);
 	}
 	return (
-		<ScrollView
+		<ScreenEntrance><ScrollView
 			style={{ backgroundColor: "#000000" }}
 			contentContainerStyle={{ padding: 20, gap: 16 }}
 		>
@@ -43,6 +44,6 @@ export default function FollowUp() {
 				Only answer if you can do so safely. Never approach an incident to find
 				out.
 			</Text>
-		</ScrollView>
+		</ScrollView></ScreenEntrance>
 	);
 }

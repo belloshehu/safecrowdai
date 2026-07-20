@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ScrollView, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, ScrollView, View, useWindowDimensions } from "react-native";
 import { router } from "expo-router";
 import { Avatar, Button, Text } from "react-native-paper";
+import { BrandHomeLink } from "@/components/brand-home-link";
+import { ScreenEntrance } from "@/components/screen-entrance";
+import { useAuth } from "@/store/auth-store";
 
 const slides = [
 	{
@@ -25,6 +28,13 @@ export default function WelcomeScreen() {
 	const { width } = useWindowDimensions();
 	const scrollView = useRef<ScrollView>(null);
 	const [activeSlide, setActiveSlide] = useState(0);
+	const { loading, user } = useAuth();
+
+	useEffect(() => {
+		if (!loading && user && !user.isAnonymous) {
+			router.replace("/(tabs)");
+		}
+	}, [loading, user]);
 
 	useEffect(() => {
 		const interval = setInterval(() => {
@@ -37,12 +47,21 @@ export default function WelcomeScreen() {
 		return () => clearInterval(interval);
 	}, [width]);
 
+	if (loading) {
+		return (
+			<View
+				style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#000000" }}
+			>
+				<ActivityIndicator />
+			</View>
+		);
+	}
+
 	return (
+		<ScreenEntrance>
 		<View style={{ flex: 1, backgroundColor: "#000000", paddingVertical: 28 }}>
 			<View style={{ paddingHorizontal: 24, gap: 8 }}>
-				<Text variant="headlineMedium" style={{ fontWeight: "800" }}>
-					SafeCrowd
-				</Text>
+				<BrandHomeLink />
 				<Text variant="bodyLarge" style={{ color: "#B9C9C1" }}>
 					See something escalating? Your safety comes first.
 				</Text>
@@ -107,5 +126,6 @@ export default function WelcomeScreen() {
 				</Button>
 			</View>
 		</View>
+		</ScreenEntrance>
 	);
 }

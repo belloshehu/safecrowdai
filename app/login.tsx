@@ -3,6 +3,8 @@ import { KeyboardAvoidingView, Platform, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Card, HelperText, Text, TextInput } from "react-native-paper";
 import { useAuth } from "@/store/auth-store";
+import { BrandHomeLink } from "@/components/brand-home-link";
+import { ScreenEntrance } from "@/components/screen-entrance";
 
 export default function LoginScreen() {
 	const { mode } = useLocalSearchParams<{ mode?: string }>();
@@ -52,12 +54,12 @@ export default function LoginScreen() {
 	}
 
 	return (
-		<KeyboardAvoidingView
+		<ScreenEntrance><KeyboardAvoidingView
 			behavior={Platform.OS === "ios" ? "padding" : undefined}
 			style={{ flex: 1, justifyContent: "center", backgroundColor: "#000000", padding: 20 }}
 		>
 			<View style={{ gap: 18 }}>
-				<Text variant="displaySmall">SafeCrowd AI</Text>
+				<BrandHomeLink label="SafeCrowd AI" variant="displaySmall" />
 				<Text variant="bodyLarge">
 					{isUpgrade
 						? "Create an account to keep this report history, your updates, and your community reputation."
@@ -146,6 +148,6 @@ export default function LoginScreen() {
 					SafeCrowd is not an emergency-dispatch service. Call emergency services when there is immediate danger.
 				</Text>
 			</View>
-		</KeyboardAvoidingView>
+		</KeyboardAvoidingView></ScreenEntrance>
 	);
 }
