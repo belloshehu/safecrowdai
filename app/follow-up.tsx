@@ -18,32 +18,34 @@ export default function FollowUp() {
 		else setIndex(index + 1);
 	}
 	return (
-		<ScreenEntrance><ScrollView
-			style={{ backgroundColor: "#000000" }}
-			contentContainerStyle={{ padding: 20, gap: 16 }}
-		>
-			<Text variant="labelLarge">
-				IMPORTANT SAFETY QUESTION {index + 1} OF {questions.length}
-			</Text>
-			<Card>
-				<Card.Content style={{ gap: 12 }}>
-					<Text variant="headlineSmall">{question.question}</Text>
-					<Text>{question.reason}</Text>
-				</Card.Content>
-			</Card>
-			<Button mode="contained" onPress={next}>
-				Yes
-			</Button>
-			<Button mode="outlined" onPress={next}>
-				No
-			</Button>
-			<Button mode="text" onPress={next}>
-				I don’t know / Skip
-			</Button>
-			<Text>
-				Only answer if you can do so safely. Never approach an incident to find
-				out.
-			</Text>
-		</ScrollView></ScreenEntrance>
+		<ScreenEntrance>
+			<ScrollView
+				style={{ backgroundColor: "#000000" }}
+				contentContainerStyle={{ padding: 20, gap: 16 }}
+			>
+				<Text variant="labelLarge">
+					IMPORTANT SAFETY QUESTION {index + 1} OF {questions.length}
+				</Text>
+				<Card>
+					<Card.Content style={{ gap: 12 }}>
+						<Text variant="headlineSmall">{question.question}</Text>
+						<Text>{question.reason}</Text>
+					</Card.Content>
+				</Card>
+				<Button mode="contained" onPress={next}>
+					Yes
+				</Button>
+				<Button mode="outlined" onPress={next}>
+					No
+				</Button>
+				<Button mode="text" onPress={next}>
+					I don’t know / Skip
+				</Button>
+				<Text>
+					Only answer if you can do so safely. Never approach an incident to
+					find out.
+				</Text>
+			</ScrollView>
+		</ScreenEntrance>
 	);
 }

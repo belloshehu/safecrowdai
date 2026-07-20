@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, ScrollView, View, useWindowDimensions } from "react-native";
+import {
+	ActivityIndicator,
+	ScrollView,
+	View,
+	useWindowDimensions,
+} from "react-native";
 import { router } from "expo-router";
 import { Avatar, Button, Text } from "react-native-paper";
 import { BrandHomeLink } from "@/components/brand-home-link";
@@ -50,7 +55,12 @@ export default function WelcomeScreen() {
 	if (loading) {
 		return (
 			<View
-				style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#000000" }}
+				style={{
+					flex: 1,
+					alignItems: "center",
+					justifyContent: "center",
+					backgroundColor: "#000000",
+				}}
 			>
 				<ActivityIndicator />
 			</View>
@@ -59,73 +69,101 @@ export default function WelcomeScreen() {
 
 	return (
 		<ScreenEntrance>
-		<View style={{ flex: 1, backgroundColor: "#000000", paddingVertical: 28 }}>
-			<View style={{ paddingHorizontal: 24, gap: 8 }}>
-				<BrandHomeLink />
-				<Text variant="bodyLarge" style={{ color: "#B9C9C1" }}>
-					See something escalating? Your safety comes first.
-				</Text>
-			</View>
-
-			<ScrollView
-				ref={scrollView}
-				horizontal
-				pagingEnabled
-				showsHorizontalScrollIndicator={false}
-				onMomentumScrollEnd={(event) => {
-					setActiveSlide(Math.round(event.nativeEvent.contentOffset.x / width));
-				}}
-				style={{ flexGrow: 0, marginTop: 34 }}
+			<View
+				style={{ flex: 1, backgroundColor: "#000000", paddingVertical: 28 }}
 			>
-				{slides.map((slide) => (
-					<View key={slide.title} style={{ width, paddingHorizontal: 24 }}>
-						<View
-							style={{
-								minHeight: 280,
-								justifyContent: "center",
-								alignItems: "flex-start",
-								gap: 22,
-								padding: 28,
-								borderRadius: 28,
-								backgroundColor: "#19382E",
-							}}
-						>
-							<Avatar.Icon size={72} icon={slide.icon} style={{ backgroundColor: "#70E0B5" }} color="#003826" />
-							<Text variant="headlineSmall" style={{ fontWeight: "700" }}>
-								{slide.title}
-							</Text>
-							<Text variant="bodyLarge">{slide.body}</Text>
+				<View style={{ paddingHorizontal: 24, gap: 8 }}>
+					<BrandHomeLink />
+					<Text variant="bodyLarge" style={{ color: "#B9C9C1" }}>
+						See something escalating? Your safety comes first.
+					</Text>
+				</View>
+
+				<ScrollView
+					ref={scrollView}
+					horizontal
+					pagingEnabled
+					showsHorizontalScrollIndicator={false}
+					onMomentumScrollEnd={(event) => {
+						setActiveSlide(
+							Math.round(event.nativeEvent.contentOffset.x / width)
+						);
+					}}
+					style={{ flexGrow: 0, marginTop: 34 }}
+				>
+					{slides.map((slide) => (
+						<View key={slide.title} style={{ width, paddingHorizontal: 24 }}>
+							<View
+								style={{
+									minHeight: 280,
+									justifyContent: "center",
+									alignItems: "flex-start",
+									gap: 22,
+									padding: 28,
+									borderRadius: 28,
+									backgroundColor: "#19382E",
+								}}
+							>
+								<Avatar.Icon
+									size={72}
+									icon={slide.icon}
+									style={{ backgroundColor: "#70E0B5" }}
+									color="#003826"
+								/>
+								<Text variant="headlineSmall" style={{ fontWeight: "700" }}>
+									{slide.title}
+								</Text>
+								<Text variant="bodyLarge">{slide.body}</Text>
+							</View>
 						</View>
-					</View>
-				))}
-			</ScrollView>
+					))}
+				</ScrollView>
 
-			<View style={{ flexDirection: "row", justifyContent: "center", gap: 8, marginTop: 20 }}>
-				{slides.map((slide, index) => (
-					<View
-						key={slide.title}
-						style={{
-							width: index === activeSlide ? 24 : 8,
-							height: 8,
-							borderRadius: 8,
-							backgroundColor: index === activeSlide ? "#70E0B5" : "#52645B",
-						}}
-					/>
-				))}
-			</View>
+				<View
+					style={{
+						flexDirection: "row",
+						justifyContent: "center",
+						gap: 8,
+						marginTop: 20,
+					}}
+				>
+					{slides.map((slide, index) => (
+						<View
+							key={slide.title}
+							style={{
+								width: index === activeSlide ? 24 : 8,
+								height: 8,
+								borderRadius: 8,
+								backgroundColor: index === activeSlide ? "#70E0B5" : "#52645B",
+							}}
+						/>
+					))}
+				</View>
 
-			<View style={{ paddingHorizontal: 24, gap: 12, marginTop: "auto" }}>
-				<Button mode="contained" icon="plus-circle" onPress={() => router.push("/report")}>
-					Start a safety report
-				</Button>
-				<Button mode="outlined" icon="login" onPress={() => router.push("/login")}>
-					Sign in or create an account
-				</Button>
-				<Button mode="text" icon="file-document-outline" onPress={() => router.push("/my-reports")}>
-					View my submitted reports
-				</Button>
+				<View style={{ paddingHorizontal: 24, gap: 12, marginTop: "auto" }}>
+					<Button
+						mode="contained"
+						icon="plus-circle"
+						onPress={() => router.push("/report")}
+					>
+						Start a safety report
+					</Button>
+					<Button
+						mode="outlined"
+						icon="login"
+						onPress={() => router.push("/login")}
+					>
+						Sign in or create an account
+					</Button>
+					<Button
+						mode="text"
+						icon="file-document-outline"
+						onPress={() => router.push("/my-reports")}
+					>
+						View my submitted reports
+					</Button>
+				</View>
 			</View>
-		</View>
 		</ScreenEntrance>
 	);
 }

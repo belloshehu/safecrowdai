@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { router } from "expo-router";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
@@ -241,11 +241,15 @@ export default function ReportScreen() {
 			return;
 		}
 		if (authLoading) {
-			setError("Preparing your secure report identity. Please try again in a moment.");
+			setError(
+				"Preparing your secure report identity. Please try again in a moment."
+			);
 			return;
 		}
 		if (configured && !user) {
-			setError("Unable to create a secure anonymous identity. Please try again.");
+			setError(
+				"Unable to create a secure anonymous identity. Please try again."
+			);
 			return;
 		}
 		setLoading(true);
@@ -286,150 +290,154 @@ export default function ReportScreen() {
 	}
 
 	return (
-		<ScreenEntrance><View style={{ flex: 1, backgroundColor: "#000000" }}>
-			<ScrollView
-				style={{ backgroundColor: "#000000" }}
-				contentContainerStyle={{ padding: 20, paddingBottom: 104, gap: 12 }}
-			>
-				<Card>
-					<Card.Content>
-						<Text variant="titleMedium">Your safety comes first</Text>
-						<Text>
-							Keep your distance. Do not approach the crowd to record or gather
-							details.
-						</Text>
-					</Card.Content>
-				</Card>
-
-				<Text variant="headlineSmall">Choose how to report</Text>
-				<SegmentedButtons
-					value={mode}
-					onValueChange={(value) => {
-						if (!isListening) {
-							setMode(value as "voice" | "text");
-							setError("");
-						}
-					}}
-					buttons={[
-						{ value: "voice", label: "Voice report", icon: "microphone" },
-						{ value: "text", label: "Type report", icon: "text" },
-					]}
-				/>
-
-				{mode === "voice" ? (
-					<>
-						<Text>
-							Speak only about what you can safely observe. Your words are
-							transcribed live on this device. The original voice message stays
-							local for replay and is never uploaded.
-						</Text>
-						<Card>
-							<Card.Content style={{ gap: 12 }}>
-								<Text
-									variant="displaySmall"
-									style={{ color: isListening ? "#FF7B72" : undefined }}
-								>
-									{formatTime(recordingDurationMillis)}
-								</Text>
-								{isListening || isStarting ? (
-									<Button
-										mode="contained"
-										icon="pause"
-										disabled={isStarting}
-										onPress={pauseListening}
-									>
-										{isStarting
-											? "Starting transcription…"
-											: "Pause transcription"}
-									</Button>
-								) : (
-									<Button
-										mode="contained"
-										icon={isPaused ? "play" : "microphone"}
-										onPress={startListening}
-									>
-										{isPaused
-											? "Resume transcription"
-											: "Start live transcription"}
-									</Button>
-								)}
-								{(isListening || isPaused) && (
-									<Button mode="outlined" icon="stop" onPress={stopListening}>
-										Stop transcription
-									</Button>
-								)}
-								{voiceSegmentUris.length > 0 && (
-									<Button
-										mode="outlined"
-										icon={isReplayingVoice ? "pause-circle" : "play-circle"}
-										onPress={replayVoiceMessage}
-									>
-										{isReplayingVoice
-											? "Pause voice replay"
-											: "Replay voice message"}
-									</Button>
-								)}
-								<Text variant="labelLarge">
-									{isStarting
-										? "Requesting access to start transcription…"
-										: isListening
-										? "Listening — your transcript appears below"
-										: isPaused
-										? "Paused — resume when it is safe to continue"
-										: text
-										? "Stopped — review, replay the original voice message, or edit the transcript"
-										: "Your transcript stays on this device until you analyze it"}
-								</Text>
-								<TextInput
-									multiline
-									numberOfLines={4}
-									value={text}
-									onChangeText={updateText}
-									editable={!isListening && !isStarting}
-									placeholder="Live transcription will appear here…"
-									mode="outlined"
-									style={{ minHeight: 116, textAlignVertical: "top" }}
-								/>
-							</Card.Content>
-						</Card>
-					</>
-				) : (
-					<>
-						<Text>
-							Type only what you can safely observe. Avoid naming or accusing
-							anyone unless it is necessary and verified.
-						</Text>
-						<TextInput
-							multiline
-							numberOfLines={4}
-							value={text}
-							onChangeText={updateText}
-							placeholder="A crowd of about 30 people is gathering near Mile One Market..."
-							mode="outlined"
-							style={{ minHeight: 116, textAlignVertical: "top" }}
-						/>
-					</>
-				)}
-
-				<HelperText type="error" visible={!!error}>
-					{error}
-				</HelperText>
-				<Button
-					mode="contained"
-					loading={loading}
-					disabled={loading || isListening || isStarting || !text.trim()}
-					icon="glasses"
-					onPress={begin}
+		<ScreenEntrance>
+			<View style={{ flex: 1, backgroundColor: "#000000" }}>
+				<ScrollView
+					style={{ backgroundColor: "#000000" }}
+					contentContainerStyle={{ padding: 20, paddingBottom: 104, gap: 12 }}
 				>
-					{loading ? "Analyzing with GPT-5.6…" : "Analyze safely with GPT-5.6"}
-				</Button>
-			</ScrollView>
-			{/* <FAB
+					<Card>
+						<Card.Content>
+							<Text variant="titleMedium">Your safety comes first</Text>
+							<Text>
+								Keep your distance. Do not approach the crowd to record or
+								gather details.
+							</Text>
+						</Card.Content>
+					</Card>
+
+					<Text variant="headlineSmall">Choose how to report</Text>
+					<SegmentedButtons
+						value={mode}
+						onValueChange={(value) => {
+							if (!isListening) {
+								setMode(value as "voice" | "text");
+								setError("");
+							}
+						}}
+						buttons={[
+							{ value: "voice", label: "Voice report", icon: "microphone" },
+							{ value: "text", label: "Type report", icon: "text" },
+						]}
+					/>
+
+					{mode === "voice" ? (
+						<>
+							<Text>
+								Speak only about what you can safely observe. Your words are
+								transcribed live on this device. The original voice message
+								stays local for replay and is never uploaded.
+							</Text>
+							<Card>
+								<Card.Content style={{ gap: 12 }}>
+									<Text
+										variant="displaySmall"
+										style={{ color: isListening ? "#FF7B72" : undefined }}
+									>
+										{formatTime(recordingDurationMillis)}
+									</Text>
+									{isListening || isStarting ? (
+										<Button
+											mode="contained"
+											icon="pause"
+											disabled={isStarting}
+											onPress={pauseListening}
+										>
+											{isStarting
+												? "Starting transcription…"
+												: "Pause transcription"}
+										</Button>
+									) : (
+										<Button
+											mode="contained"
+											icon={isPaused ? "play" : "microphone"}
+											onPress={startListening}
+										>
+											{isPaused
+												? "Resume transcription"
+												: "Start live transcription"}
+										</Button>
+									)}
+									{(isListening || isPaused) && (
+										<Button mode="outlined" icon="stop" onPress={stopListening}>
+											Stop transcription
+										</Button>
+									)}
+									{voiceSegmentUris.length > 0 && (
+										<Button
+											mode="outlined"
+											icon={isReplayingVoice ? "pause-circle" : "play-circle"}
+											onPress={replayVoiceMessage}
+										>
+											{isReplayingVoice
+												? "Pause voice replay"
+												: "Replay voice message"}
+										</Button>
+									)}
+									<Text variant="labelLarge">
+										{isStarting
+											? "Requesting access to start transcription…"
+											: isListening
+											? "Listening — your transcript appears below"
+											: isPaused
+											? "Paused — resume when it is safe to continue"
+											: text
+											? "Stopped — review, replay the original voice message, or edit the transcript"
+											: "Your transcript stays on this device until you analyze it"}
+									</Text>
+									<TextInput
+										multiline
+										numberOfLines={4}
+										value={text}
+										onChangeText={updateText}
+										editable={!isListening && !isStarting}
+										placeholder="Live transcription will appear here…"
+										mode="outlined"
+										style={{ minHeight: 116, textAlignVertical: "top" }}
+									/>
+								</Card.Content>
+							</Card>
+						</>
+					) : (
+						<>
+							<Text>
+								Type only what you can safely observe. Avoid naming or accusing
+								anyone unless it is necessary and verified.
+							</Text>
+							<TextInput
+								multiline
+								numberOfLines={4}
+								value={text}
+								onChangeText={updateText}
+								placeholder="A crowd of about 30 people is gathering near Mile One Market..."
+								mode="outlined"
+								style={{ minHeight: 116, textAlignVertical: "top" }}
+							/>
+						</>
+					)}
+
+					<HelperText type="error" visible={!!error}>
+						{error}
+					</HelperText>
+					<Button
+						mode="contained"
+						loading={loading}
+						disabled={loading || isListening || isStarting || !text.trim()}
+						icon="glasses"
+						onPress={begin}
+					>
+						{loading
+							? "Analyzing with GPT-5.6…"
+							: "Analyze safely with GPT-5.6"}
+					</Button>
+				</ScrollView>
+				{/* <FAB
 				icon={user ? "view-dashboard" : "login"}
 				label={user ? "Open community" : "Sign in"}
 				style={{ position: "absolute", right: 16, bottom: 16 }}
 				onPress={() => router.push(user ? "/(tabs)" : "/login")}
 			/> */}
-		</View></ScreenEntrance>
+			</View>
+		</ScreenEntrance>
 	);
 }

@@ -7,7 +7,14 @@ export default function TabLayout() {
 	const { user, loading } = useAuth();
 	if (loading) {
 		return (
-			<View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#000000" }}>
+			<View
+				style={{
+					flex: 1,
+					justifyContent: "center",
+					alignItems: "center",
+					backgroundColor: "#000000",
+				}}
+			>
 				<ActivityIndicator color="#70E0B5" />
 			</View>
 		);
@@ -28,21 +35,27 @@ export default function TabLayout() {
 				name="index"
 				options={{
 					title: "Home",
-					tabBarIcon: ({ color, size }) => <Icon source="home" color={color} size={size} />,
+					tabBarIcon: ({ color, size }) => (
+						<Icon source="home" color={color} size={size} />
+					),
 				}}
 			/>
 			<Tabs.Screen
 				name="community"
 				options={{
 					title: "Community",
-					tabBarIcon: ({ color, size }) => <Icon source="account-group" color={color} size={size} />,
+					tabBarIcon: ({ color, size }) => (
+						<Icon source="account-group" color={color} size={size} />
+					),
 				}}
 			/>
 			<Tabs.Screen
 				name="alerts"
 				options={{
 					title: "Alerts",
-					tabBarIcon: ({ color, size }) => <Icon source="bell" color={color} size={size} />,
+					tabBarIcon: ({ color, size }) => (
+						<Icon source="bell" color={color} size={size} />
+					),
 				}}
 			/>
 			<Tabs.Screen
@@ -50,14 +63,18 @@ export default function TabLayout() {
 				options={{
 					title: "Reports",
 					headerShown: false,
-					tabBarIcon: ({ color, size }) => <Icon source="file-document-outline" color={color} size={size} />,
+					tabBarIcon: ({ color, size }) => (
+						<Icon source="file-document-outline" color={color} size={size} />
+					),
 				}}
 			/>
 			<Tabs.Screen
 				name="profile"
 				options={{
 					title: "Profile",
-					tabBarIcon: ({ color, size }) => <Icon source="account-circle" color={color} size={size} />,
+					tabBarIcon: ({ color, size }) => (
+						<Icon source="account-circle" color={color} size={size} />
+					),
 				}}
 			/>
 		</Tabs>

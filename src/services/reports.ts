@@ -1,12 +1,13 @@
 import { onValue, ref } from "firebase/database";
 import { httpsCallable } from "firebase/functions";
 import { ref as storageRef, uploadBytes } from "firebase/storage";
-import type { IncidentReport } from "@/types/domain";
+import type { IncidentReport, ReportStatus } from "@/types/domain";
 import { firebaseDatabase, firebaseFunctions, firebaseStorage } from "@/services/firebase";
 
 export type NearbyReport = Pick<IncidentReport, "id" | "facts" | "risk" | "guidance" | "createdAt" | "status"> & {
 	locationLabel: string;
 	coarseArea?: { latitude: number; longitude: number; radiusMeters: number };
+	statusUpdatedAt?: string;
 };
 
 function assertConfigured() {
@@ -32,6 +33,19 @@ export async function submitPersistentReport(report: IncidentReport) {
 		report: { ...report, evidence },
 	});
 	return result.data as { id: string; status: IncidentReport["status"] };
+}
+
+export async function updatePersistentReportStatus(
+	reportId: string,
+	status: Extract<ReportStatus, "resolved" | "withdrawn">
+) {
+	if (!firebaseFunctions)
+		throw new Error("Firebase needs configuration before a report can be updated.");
+	const result = await httpsCallable(firebaseFunctions, "updateIncidentReportStatus")({
+		reportId,
+		status,
+	});
+	return result.data as { status: ReportStatus; statusUpdatedAt: string };
 }
 
 export function subscribeToMyReports(uid: string, onReports: (reports: IncidentReport[]) => void) {

@@ -35,10 +35,21 @@ export default function Summary() {
 	}\nSummary: ${report.facts.summary}\nGuidance: ${
 		report.guidance.emergencyMessage
 	}`;
-	const spokenSummary = `SafeCrowd incident report. Risk level ${report.risk.level}, score ${report.risk.score} out of 100. Incident type: ${report.facts.incidentType}. Location: ${report.facts.locationName ?? report.location?.approximateLabel ?? "unknown"}. Summary: ${report.facts.summary}. Recommended action: ${report.guidance.emergencyMessage}`;
-	useEffect(() => () => {
-		void Speech.stop();
-	}, []);
+	const spokenSummary = `SafeCrowd incident report. Risk level ${
+		report.risk.level
+	}, score ${report.risk.score} out of 100. Incident type: ${
+		report.facts.incidentType
+	}. Location: ${
+		report.facts.locationName ?? report.location?.approximateLabel ?? "unknown"
+	}. Summary: ${report.facts.summary}. Recommended action: ${
+		report.guidance.emergencyMessage
+	}`;
+	useEffect(
+		() => () => {
+			void Speech.stop();
+		},
+		[]
+	);
 	async function share() {
 		await Share.share({ message });
 	}
@@ -64,7 +75,9 @@ export default function Summary() {
 			await submit();
 		} catch (cause) {
 			setEvidenceError(
-				cause instanceof Error ? cause.message : "Unable to submit your report. Please try again."
+				cause instanceof Error
+					? cause.message
+					: "Unable to submit your report. Please try again."
 			);
 			setIsEvidencePromptVisible(true);
 			return;
@@ -163,48 +176,48 @@ export default function Summary() {
 				style={{ backgroundColor: "#000000" }}
 				contentContainerStyle={{ padding: 20, gap: 16 }}
 			>
-			<Card>
-				<Card.Content style={{ gap: 10 }}>
-					<Chip>
-						{report.risk.level} · {report.risk.score}/100
-					</Chip>
-					<Text variant="headlineSmall">Incident report ready</Text>
-					<Text>{report.facts.summary}</Text>
-					<Divider />
-					<Text variant="titleMedium">Recommended action</Text>
-					<Text>{report.guidance.emergencyMessage}</Text>
-				</Card.Content>
-			</Card>
-			<Card>
-				<Card.Content>
-					<Text variant="titleMedium">Privacy and responder alert</Text>
-					<Text>
-						Submitting a high or critical report alerts opt-in, verified
-						responders within 2 km. They see only an approximate area until one
-						accepts.
-					</Text>
-				</Card.Content>
-			</Card>
-			<Button
-				mode="contained"
-				icon="send"
-				onPress={() => setIsEvidencePromptVisible(true)}
-			>
-				Submit report and alert responders
-			</Button>
-			<Button
-				mode="outlined"
-				icon={isSpeaking ? "stop-circle" : "volume-high"}
-				onPress={toggleSpeech}
-			>
-				{isSpeaking ? "Stop listening" : "Listen to this report"}
-			</Button>
-			<Button mode="outlined" icon="share-variant" onPress={share}>
-				Share with trusted contact
-			</Button>
-			<Button mode="text" onPress={() => router.back()}>
-				Back to safety assessment
-			</Button>
+				<Card>
+					<Card.Content style={{ gap: 10 }}>
+						<Chip>
+							{report.risk.level} · {report.risk.score}/100
+						</Chip>
+						<Text variant="headlineSmall">Incident report ready</Text>
+						<Text>{report.facts.summary}</Text>
+						<Divider />
+						<Text variant="titleMedium">Recommended action</Text>
+						<Text>{report.guidance.emergencyMessage}</Text>
+					</Card.Content>
+				</Card>
+				<Card>
+					<Card.Content>
+						<Text variant="titleMedium">Privacy and responder alert</Text>
+						<Text>
+							Submitting a high or critical report alerts opt-in, verified
+							responders within 2 km. They see only an approximate area until
+							one accepts.
+						</Text>
+					</Card.Content>
+				</Card>
+				<Button
+					mode="contained"
+					icon="send"
+					onPress={() => setIsEvidencePromptVisible(true)}
+				>
+					Submit report and alert responders
+				</Button>
+				<Button
+					mode="outlined"
+					icon={isSpeaking ? "stop-circle" : "volume-high"}
+					onPress={toggleSpeech}
+				>
+					{isSpeaking ? "Stop listening" : "Listen to this report"}
+				</Button>
+				<Button mode="outlined" icon="share-variant" onPress={share}>
+					Share with trusted contact
+				</Button>
+				<Button mode="text" onPress={() => router.back()}>
+					Back to safety assessment
+				</Button>
 			</ScrollView>
 			<Portal>
 				<Dialog
@@ -230,7 +243,9 @@ export default function Summary() {
 										/>
 									)}
 									<Text variant="titleSmall">
-										{report.evidence[0].type === "video" ? "Video attached" : "Image attached"}
+										{report.evidence[0].type === "video"
+											? "Video attached"
+											: "Image attached"}
 									</Text>
 									<Text>{report.evidence[0].name}</Text>
 									<Button mode="text" icon="close" onPress={removeEvidence}>
@@ -273,7 +288,11 @@ export default function Summary() {
 							disabled={isPickingEvidence || isSubmitting}
 							onPress={submitReport}
 						>
-							{isSubmitting ? "Submitting…" : report.evidence[0] ? "Submit report" : "Skip and submit"}
+							{isSubmitting
+								? "Submitting…"
+								: report.evidence[0]
+								? "Submit report"
+								: "Skip and submit"}
 						</Button>
 					</Dialog.Actions>
 				</Dialog>
@@ -285,11 +304,9 @@ export default function Summary() {
 							losing the anonymous report you just submitted.
 						</Text>
 						<Text style={{ marginTop: 14 }}>
-							• Track your reports{"\n"}
-							• Receive updates{"\n"}
-							• Verify nearby incidents{"\n"}
-							• Build your community reputation{"\n"}
-							• Become a verified community responder
+							• Track your reports{"\n"}• Receive updates{"\n"}• Verify nearby
+							incidents{"\n"}• Build your community reputation{"\n"}• Become a
+							verified community responder
 						</Text>
 					</Dialog.Content>
 					<Dialog.Actions>
