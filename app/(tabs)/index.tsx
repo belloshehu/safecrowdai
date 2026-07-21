@@ -25,7 +25,7 @@ export default function Home() {
 			>
 				<Text variant="headlineSmall">Stay safe. Report early.</Text>
 				{/* <Text variant="bodyLarge">
-					SafeCrowd helps witnesses report dangerous crowd escalation without
+					Amojus helps witnesses report dangerous crowd escalation without
 					putting themselves at greater risk.
 				</Text> */}
 				<Card style={{ backgroundColor: "#19382E" }}>
@@ -49,7 +49,7 @@ export default function Home() {
 						<Text variant="titleMedium">Emergency help</Text>
 						<Text>
 							Call your local emergency services if there is immediate danger.
-							SafeCrowd does not dispatch police or replace emergency services.
+							Amojus does not dispatch police or replace emergency services.
 						</Text>
 						<Button mode="outlined" icon="phone">
 							Trusted contacts

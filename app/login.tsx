@@ -92,7 +92,7 @@ export default function LoginScreen() {
 							onPress={() => router.navigate("/")}
 							mode="outlined"
 						/>
-						<BrandHomeLink label="SafeCrowd AI" variant="displaySmall" />
+						<BrandHomeLink label="Amojus" variant="displaySmall" />
 					</View>
 					<Text variant="bodyLarge">
 						{isUpgrade
@@ -199,13 +199,13 @@ export default function LoginScreen() {
 							>
 								{isSignUp
 									? "Already have an account? Sign in"
-									: "New to SafeCrowd? Create an account"}
+									: "New to Amojusreate an account"}
 							</Button>
 						</Card.Content>
 					</Card>
 					<Text variant="bodySmall">
-						SafeCrowd is not an emergency-dispatch service. Call emergency
-						services when there is immediate danger.
+						Amojus not an emergency-dispatch service. Call emergency services
+						when there is immediate danger.
 					</Text>
 				</View>
 			</KeyboardAvoidingView>

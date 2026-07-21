@@ -7,7 +7,7 @@ type BrandHomeLinkProps = {
 };
 
 export function BrandHomeLink({
-	label = "SafeCrowd",
+	label = "Amojus",
 	variant = "headlineMedium",
 }: BrandHomeLinkProps) {
 	return (

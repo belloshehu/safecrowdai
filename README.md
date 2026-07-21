@@ -1,6 +1,6 @@
-# SafeCrowd AI
+# Amojus
 
-SafeCrowd is a safety-first Expo MVP for reporting potential crowd violence before it escalates. It is a hackathon prototype, not an emergency-dispatch service.
+Amojus is a safety-first Expo MVP for reporting potential crowd violence before it escalates. It is a hackathon prototype, not an emergency-dispatch service.
 
 ## What works now
 
@@ -50,3 +50,9 @@ For nearby alerts, configure Android FCM credentials and iOS APNs credentials wi
 - The deterministic risk engine, not the model alone, sets the alert threshold.
 - The model cannot notify responders or reveal location; server-side policy controls those operations.
 - Deploy with App Check enabled, verified responder approval, configured emergency contacts, and a reviewed privacy policy.
+
+## Use of Codex and GPT-5.6
+
+Amojus AI was built using an AI-first development workflow powered by **GPT-5.6** and **Codex**. GPT-5.6 helped shape the product vision, architect the system, design the Firebase backend, define the MVP, and plan the implementation. Codex accelerated development by generating and refining production-ready code for the React Native app, Firebase Cloud Functions, authentication, location services, push notifications, and OpenAI integrations.
+
+Throughout the project, GPT-5.6 and Codex also played a key role in debugging complex issues, refactoring code, improving performance, and producing technical documentation. This collaborative AI-assisted workflow enabled us to move from concept to a functional end-to-end MVP in just **three days**, allowing us to focus more on solving the real-world problem than on repetitive implementation tasks. All AI-generated code and recommendations were reviewed, tested, and validated before being incorporated into the project.
