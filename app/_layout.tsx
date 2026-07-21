@@ -12,6 +12,7 @@ import { PaperProvider, MD3DarkTheme } from "react-native-paper";
 import { ReportProvider } from "@/store/report-store";
 import { AuthProvider } from "@/store/auth-store";
 import { PushNotificationHandler } from "@/components/push-notification-handler";
+import AuthInitializer from "@/components/auth-initializer";
 const queryClient = new QueryClient();
 const theme = {
 	...MD3DarkTheme,
@@ -109,6 +110,7 @@ export default function Layout() {
 				<AuthProvider>
 					<ReportProvider>
 						<PushNotificationHandler />
+						<AuthInitializer />
 						<Stack
 							screenOptions={{
 								animation: "fade_from_bottom",

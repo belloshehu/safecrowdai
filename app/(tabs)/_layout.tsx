@@ -1,5 +1,5 @@
 import { ActivityIndicator, View } from "react-native";
-import { Redirect, Tabs } from "expo-router";
+import { Redirect, router, Tabs } from "expo-router";
 import { Icon } from "react-native-paper";
 import { useAuth } from "@/store/auth-store";
 
@@ -20,21 +20,6 @@ export default function TabLayout() {
 			</View>
 		);
 	}
-	if (!user) {
-		// return (
-		// 	<View
-		// 		style={{
-		// 			flex: 1,
-		// 			justifyContent: "center",
-		// 			alignItems: "center",
-		// 			backgroundColor: "#000000",
-		// 		}}
-		// 	>
-		// 		<ActivityIndicator color="#70E0B5" />
-		// 	</View>
-		// );
-		return <Redirect href={"/"} />;
-	}
 
 	return (
 		<Tabs
@@ -49,10 +34,10 @@ export default function TabLayout() {
 			<Tabs.Screen
 				name="index"
 				options={{
-					title: "Home",
 					tabBarIcon: ({ color, size }) => (
 						<Icon source="home" color={color} size={size} />
 					),
+					headerShown: false,
 				}}
 			/>
 			<Tabs.Screen

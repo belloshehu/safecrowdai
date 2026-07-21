@@ -40,5 +40,5 @@ yarn-error.*
 /ios
 /android
 
-safecrowdai-service.json
+safecrowdai-service-key.json
 google-services.json

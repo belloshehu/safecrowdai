@@ -44,7 +44,13 @@ type SubmittedReport = {
 	statusHistory?: StatusHistoryEntry[];
 };
 
-type ReportStatus = "draft" | "submitted" | "alerted" | "accepted" | "resolved" | "withdrawn";
+type ReportStatus =
+	| "draft"
+	| "submitted"
+	| "alerted"
+	| "accepted"
+	| "resolved"
+	| "withdrawn";
 type StatusHistoryEntry = {
 	status: ReportStatus;
 	updatedAt: string;
@@ -85,19 +91,29 @@ function isExpoPushToken(value: unknown): value is string {
 
 function coarseAreaFromCell(cell: string) {
 	const [latitudeCell, longitudeCell] = cell.split("_").map(Number);
-	if (!Number.isInteger(latitudeCell) || !Number.isInteger(longitudeCell)) return null;
-	return { latitude: latitudeCell / 50 - 90 + 0.01, longitude: longitudeCell / 50 - 180 + 0.01, radiusMeters: 1600 };
+	if (!Number.isInteger(latitudeCell) || !Number.isInteger(longitudeCell))
+		return null;
+	return {
+		latitude: latitudeCell / 50 - 90 + 0.01,
+		longitude: longitudeCell / 50 - 180 + 0.01,
+		radiusMeters: 1600,
+	};
 }
 
 function statusLabel(status: ReportStatus) {
-	return status === "withdrawn" ? "withdrawn" : status.replace(/^./, (letter) => letter.toUpperCase());
+	return status === "withdrawn"
+		? "withdrawn"
+		: status.replace(/^./, (letter) => letter.toUpperCase());
 }
 
 async function sendExpoPushMessages(messages: PushMessage[]) {
 	for (let index = 0; index < messages.length; index += 100) {
 		const response = await fetch("https://exp.host/--/api/v2/push/send", {
 			method: "POST",
-			headers: { "Content-Type": "application/json", Accept: "application/json" },
+			headers: {
+				"Content-Type": "application/json",
+				Accept: "application/json",
+			},
 			body: JSON.stringify(messages.slice(index, index + 100)),
 		});
 		if (!response.ok) {
@@ -114,11 +130,15 @@ async function audienceStatusUpdates(
 	status: ReportStatus,
 	statusUpdatedAt: string
 ) {
-	const audience = (await database.ref(`reportAudience/${reportId}`).get()).val() as Record<string, true> | null;
+	const audience = (
+		await database.ref(`reportAudience/${reportId}`).get()
+	).val() as Record<string, true> | null;
 	const updates: Record<string, unknown> = {};
 	let audienceUids = Object.keys(audience ?? {});
 	if (!audienceUids.length) {
-		const nearbyReports = (await database.ref("nearbyReports").get()).val() as Record<string, Record<string, unknown>> | null;
+		const nearbyReports = (
+			await database.ref("nearbyReports").get()
+		).val() as Record<string, Record<string, unknown>> | null;
 		audienceUids = Object.entries(nearbyReports ?? {})
 			.filter(([, reports]) => Boolean(reports?.[reportId]))
 			.map(([uid]) => uid);
@@ -128,29 +148,39 @@ async function audienceStatusUpdates(
 	}
 	for (const uid of audienceUids) {
 		updates[`nearbyReports/${uid}/${reportId}/status`] = status;
-		updates[`nearbyReports/${uid}/${reportId}/statusUpdatedAt`] = statusUpdatedAt;
+		updates[`nearbyReports/${uid}/${reportId}/statusUpdatedAt`] =
+			statusUpdatedAt;
 	}
 	return { updates, audienceUids };
 }
 
-async function statusPushMessages(reportId: string, audienceUids: string[], status: ReportStatus) {
+async function statusPushMessages(
+	reportId: string,
+	audienceUids: string[],
+	status: ReportStatus
+) {
 	const deviceSnapshots = await Promise.all(
 		audienceUids.map(async (uid) => ({
 			uid,
-			devices: (await database.ref(`devices/${uid}`).get()).val() as Record<string, { expoPushToken?: string }> | null,
+			devices: (await database.ref(`devices/${uid}`).get()).val() as Record<
+				string,
+				{ expoPushToken?: string }
+			> | null,
 		}))
 	);
 	return deviceSnapshots.flatMap(({ devices }) =>
 		Object.values(devices ?? {}).flatMap((device) =>
 			isExpoPushToken(device.expoPushToken)
-				? [{
-						to: device.expoPushToken,
-						title: "Nearby safety report updated",
-						body: `A nearby safety report was marked ${statusLabel(status)}.`,
-						sound: "default" as const,
-						channelId: "nearby-reports",
-						data: { reportId, screen: "community" },
-					}]
+				? [
+						{
+							to: device.expoPushToken,
+							title: "Nearby safety report updated",
+							body: `A nearby safety report was marked ${statusLabel(status)}.`,
+							sound: "default" as const,
+							channelId: "nearby-reports",
+							data: { reportId, screen: "community" },
+						},
+				  ]
 				: []
 		)
 	);
@@ -237,7 +267,9 @@ export const submitIncidentReport = onCall(
 				reporterUid: uid,
 				status,
 				statusUpdatedAt,
-				statusHistory: [{ status, updatedAt: statusUpdatedAt, actor: "system" }],
+				statusHistory: [
+					{ status, updatedAt: statusUpdatedAt, actor: "system" },
+				],
 				locationCell: report.location
 					? locationCell(report.location.latitude, report.location.longitude)
 					: null,
@@ -345,7 +377,7 @@ export const fanOutNearbyReport = onValueCreated(
 			statusUpdatedAt: report.statusUpdatedAt ?? report.createdAt,
 		};
 		const updates: Record<string, unknown> = {};
-			const messages: PushMessage[] = [];
+		const messages: PushMessage[] = [];
 		for (const [uid, devices] of Object.entries(recipients)) {
 			if (uid === report.reporterUid) continue;
 			updates[`nearbyReports/${uid}/${report.id}`] = summary;
@@ -362,7 +394,7 @@ export const fanOutNearbyReport = onValueCreated(
 			}
 		}
 		if (Object.keys(updates).length) await database.ref().update(updates);
-			await sendExpoPushMessages(messages);
+		await sendExpoPushMessages(messages);
 	}
 );
 
@@ -387,7 +419,9 @@ export const updateIncidentReportStatus = onCall(
 				"permission-denied",
 				"Only the report sender can make this update."
 			);
-		const report = (await database.ref(`reportsByUser/${owner}/${reportId}`).get()).val() as SubmittedReport | null;
+		const report = (
+			await database.ref(`reportsByUser/${owner}/${reportId}`).get()
+		).val() as SubmittedReport | null;
 		if (!report) throw new HttpsError("not-found", "Report not found.");
 		if (report.status === "resolved" || report.status === "withdrawn")
 			throw new HttpsError(
@@ -395,12 +429,23 @@ export const updateIncidentReportStatus = onCall(
 				"This report has already been closed."
 			);
 		const statusUpdatedAt = new Date().toISOString();
-		const nextStatus = status as Extract<ReportStatus, "resolved" | "withdrawn">;
+		const nextStatus = status as Extract<
+			ReportStatus,
+			"resolved" | "withdrawn"
+		>;
 		const statusHistory = [
 			...(Array.isArray(report.statusHistory) ? report.statusHistory : []),
-			{ status: nextStatus, updatedAt: statusUpdatedAt, actor: "reporter" as const },
+			{
+				status: nextStatus,
+				updatedAt: statusUpdatedAt,
+				actor: "reporter" as const,
+			},
 		];
-		const audience = await audienceStatusUpdates(reportId, nextStatus, statusUpdatedAt);
+		const audience = await audienceStatusUpdates(
+			reportId,
+			nextStatus,
+			statusUpdatedAt
+		);
 		await database.ref().update({
 			[`reportsByUser/${owner}/${reportId}/status`]: nextStatus,
 			[`reportsByUser/${owner}/${reportId}/statusUpdatedAt`]: statusUpdatedAt,
@@ -429,7 +474,9 @@ export const acceptResponderAlert = onCall(
 		if (typeof owner !== "string")
 			throw new HttpsError("not-found", "Report not found.");
 		const reportRef = database.ref(`reportsByUser/${owner}/${reportId}`);
-		const report = (await reportRef.get()).val() as (SubmittedReport & { acceptedBy?: string }) | null;
+		const report = (await reportRef.get()).val() as
+			| (SubmittedReport & { acceptedBy?: string })
+			| null;
 		if (!report) throw new HttpsError("not-found", "Report not found.");
 		if (report.acceptedBy)
 			throw new HttpsError(
@@ -437,13 +484,24 @@ export const acceptResponderAlert = onCall(
 				"Another responder already accepted the report."
 			);
 		if (report.status === "resolved" || report.status === "withdrawn")
-			throw new HttpsError("failed-precondition", "This report has already been closed.");
+			throw new HttpsError(
+				"failed-precondition",
+				"This report has already been closed."
+			);
 		const statusUpdatedAt = new Date().toISOString();
 		const statusHistory = [
 			...(Array.isArray(report.statusHistory) ? report.statusHistory : []),
-			{ status: "accepted" as const, updatedAt: statusUpdatedAt, actor: "responder" as const },
+			{
+				status: "accepted" as const,
+				updatedAt: statusUpdatedAt,
+				actor: "responder" as const,
+			},
 		];
-		const audience = await audienceStatusUpdates(reportId, "accepted", statusUpdatedAt);
+		const audience = await audienceStatusUpdates(
+			reportId,
+			"accepted",
+			statusUpdatedAt
+		);
 		await database.ref().update({
 			[`reportsByUser/${owner}/${reportId}/acceptedBy`]: request.auth.uid,
 			[`reportsByUser/${owner}/${reportId}/responderStatus`]: "accepted",

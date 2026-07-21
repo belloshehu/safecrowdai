@@ -1,7 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, View } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
-import { Button, Card, HelperText, Text, TextInput } from "react-native-paper";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import {
+	Button,
+	Card,
+	HelperText,
+	IconButton,
+	Text,
+	TextInput,
+} from "react-native-paper";
 import { useAuth } from "@/store/auth-store";
 import { BrandHomeLink } from "@/components/brand-home-link";
 import { ScreenEntrance } from "@/components/screen-entrance";
@@ -32,7 +39,7 @@ export default function LoginScreen() {
 	}, [user]);
 
 	if (user && !user.isAnonymous) {
-		return null;
+		return <Redirect href={"/(tabs)"} />;
 	}
 
 	async function submit() {
@@ -79,7 +86,14 @@ export default function LoginScreen() {
 				}}
 			>
 				<View style={{ gap: 18 }}>
-					<BrandHomeLink label="SafeCrowd AI" variant="displaySmall" />
+					<View>
+						<IconButton
+							icon={"arrow-left"}
+							onPress={() => router.navigate("/")}
+							mode="outlined"
+						/>
+						<BrandHomeLink label="SafeCrowd AI" variant="displaySmall" />
+					</View>
 					<Text variant="bodyLarge">
 						{isUpgrade
 							? "Create an account to keep this report history, your updates, and your community reputation."

@@ -33,7 +33,9 @@ export default function CommunityScreen() {
 	const { user, isAnonymous, configured } = useAuth();
 	const [section, setSection] = useState<CommunitySection>("tips");
 	const [reports, setReports] = useState<NearbyReport[]>([]);
-	const [selectedReport, setSelectedReport] = useState<NearbyReport | null>(null);
+	const [selectedReport, setSelectedReport] = useState<NearbyReport | null>(
+		null
+	);
 
 	useEffect(() => {
 		if (!user || isAnonymous || !configured) return;
@@ -261,14 +263,22 @@ export default function CommunityScreen() {
 				<SegmentedButtons
 					value={section}
 					onValueChange={(value) => setSection(value as CommunitySection)}
-					buttons={isAnonymous ? [
-						{ value: "tips", label: "Tips", icon: "shield-check" },
-						{ value: "learn", label: "Learn", icon: "school" },
-					] : [
-						{ value: "reports", label: "Reports", icon: "map-marker-alert" },
-						{ value: "tips", label: "Tips", icon: "shield-check" },
-						{ value: "learn", label: "Learn", icon: "school" },
-					]}
+					buttons={
+						isAnonymous
+							? [
+									{ value: "tips", label: "Tips", icon: "shield-check" },
+									{ value: "learn", label: "Learn", icon: "school" },
+							  ]
+							: [
+									{
+										value: "reports",
+										label: "Reports",
+										icon: "map-marker-alert",
+									},
+									{ value: "tips", label: "Tips", icon: "shield-check" },
+									{ value: "learn", label: "Learn", icon: "school" },
+							  ]
+					}
 				/>
 				{section === "reports"
 					? renderReports()
@@ -281,7 +291,9 @@ export default function CommunityScreen() {
 				animationType="slide"
 				onRequestClose={() => setSelectedReport(null)}
 			>
-				<View style={{ flex: 1, backgroundColor: "#000000", padding: 20, gap: 16 }}>
+				<View
+					style={{ flex: 1, backgroundColor: "#000000", padding: 20, gap: 16 }}
+				>
 					<View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
 						<Text variant="titleLarge" style={{ flex: 1 }}>
 							Approximate incident area
@@ -297,8 +309,8 @@ export default function CommunityScreen() {
 						<Text>No map area was provided with this community alert.</Text>
 					)}
 					<Text variant="bodySmall">
-						This map shows only an approximate area. It never reveals the victim's
-						or reporter's exact location.
+						This map shows only an approximate area. It never reveals the
+						victim's or reporter's exact location.
 					</Text>
 				</View>
 			</Modal>

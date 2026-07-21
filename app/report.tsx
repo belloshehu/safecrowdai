@@ -364,8 +364,8 @@ export default function ReportScreen() {
 										</Button>
 									)}
 									{voiceSegmentUris.length > 0 && (
-									<Button
-										mode="outlined"
+										<Button
+											mode="outlined"
 											icon={isReplayingVoice ? "pause-circle" : "play-circle"}
 											onPress={replayVoiceMessage}
 										>

@@ -18,6 +18,7 @@ import {
 	updateProfile,
 } from "firebase/auth";
 import { firebaseAuth, firebaseConfigured } from "@/services/firebase";
+import { Redirect, router } from "expo-router";
 
 type AuthStore = {
 	user: User | null;
@@ -62,6 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			}
 		});
 	}, []);
+
 	const value = useMemo<AuthStore>(
 		() => ({
 			user,
@@ -74,6 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 					throw new Error("Firebase authentication has not been configured.");
 				await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
 			},
+
 			signUp: async (email, password, fullName) => {
 				if (!firebaseAuth)
 					throw new Error("Firebase authentication has not been configured.");
@@ -103,6 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 				);
 				await firebaseAuth.currentUser.getIdToken(true);
 			},
+
 			signOut: async () => {
 				if (!firebaseAuth) return;
 				// Keep signed-in navigation suspended while Firebase replaces the
@@ -113,6 +117,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 				} catch (cause) {
 					setIsSigningOut(false);
 					throw cause;
+				} finally {
+					setIsSigningOut(false);
 				}
 			},
 		}),

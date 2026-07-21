@@ -37,13 +37,7 @@ export default function WelcomeScreen() {
 	const { width } = useWindowDimensions();
 	const scrollView = useRef<ScrollView>(null);
 	const [activeSlide, setActiveSlide] = useState(0);
-	const { loading, user, isSigningOut } = useAuth();
-
-	useEffect(() => {
-		if (!loading && !isSigningOut && user && !user.isAnonymous) {
-			router.replace("/(tabs)");
-		}
-	}, [isSigningOut, loading, user]);
+	const { loading } = useAuth();
 
 	useEffect(() => {
 		const interval = setInterval(() => {

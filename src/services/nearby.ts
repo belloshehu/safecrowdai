@@ -12,6 +12,23 @@ export function locationCell(latitude: number, longitude: number) {
 	)}`;
 }
 
+async function configureNearbyNotificationChannel() {
+	if (Device.osName === "Android") {
+		await Notifications.setNotificationChannelAsync("nearby-reports", {
+			name: "Nearby safety reports",
+			importance: Notifications.AndroidImportance.HIGH,
+		});
+	}
+}
+
+export async function requestPushNotificationPermission() {
+	await configureNearbyNotificationChannel();
+	const permission = await Notifications.getPermissionsAsync();
+	if (permission.status === "granted" || !permission.canAskAgain)
+		return permission.status;
+	return (await Notifications.requestPermissionsAsync()).status;
+}
+
 export async function registerForNearbyAlerts() {
 	if (!firebaseFunctions)
 		throw new Error(
@@ -19,15 +36,7 @@ export async function registerForNearbyAlerts() {
 		);
 	if (!Device.isDevice)
 		throw new Error("Nearby alerts need a physical device.");
-	if (Device.osName === "Android") {
-		await Notifications.setNotificationChannelAsync("nearby-reports", {
-			name: "Nearby safety reports",
-			importance: Notifications.AndroidImportance.HIGH,
-		});
-	}
-	let status = (await Notifications.getPermissionsAsync()).status;
-	if (status !== "granted")
-		status = (await Notifications.requestPermissionsAsync()).status;
+	const status = await requestPushNotificationPermission();
 	if (status !== "granted")
 		throw new Error("Notification permission was not granted.");
 	const locationPermission = await Location.requestForegroundPermissionsAsync();
@@ -46,6 +55,7 @@ export async function registerForNearbyAlerts() {
 	const expoPushToken = (
 		await Notifications.getExpoPushTokenAsync({ projectId })
 	).data;
+
 	await httpsCallable(
 		firebaseFunctions,
 		"registerNearbyDevice"

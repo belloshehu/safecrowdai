@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Image, View } from "react-native";
 import { getDownloadURL, ref as storageRef } from "firebase/storage";
-// import { VideoView, useVideoPlayer } from "expo-video";
+import { VideoView, useVideoPlayer } from "expo-video";
 import { Card, Text } from "react-native-paper";
 import { firebaseStorage } from "@/services/firebase";
 
@@ -15,24 +15,24 @@ type DetailEvidence = {
 
 type ResolvedEvidence = DetailEvidence & { source?: string; error?: string };
 
-// function EvidenceVideo({ source }: { source: string }) {
-// 	const player = useVideoPlayer(source, (videoPlayer) => {
-// 		videoPlayer.pause();
-// 	});
-// 	return (
-// 		<VideoView
-// 			player={player}
-// 			nativeControls
-// 			contentFit="contain"
-// 			style={{
-// 				width: "100%",
-// 				height: 220,
-// 				borderRadius: 12,
-// 				backgroundColor: "#000000",
-// 			}}
-// 		/>
-// 	);
-// }
+function EvidenceVideo({ source }: { source: string }) {
+	const player = useVideoPlayer(source, (videoPlayer) => {
+		videoPlayer.pause();
+	});
+	return (
+		<VideoView
+			player={player}
+			nativeControls
+			contentFit="contain"
+			style={{
+				width: "100%",
+				height: 220,
+				borderRadius: 12,
+				backgroundColor: "#000000",
+			}}
+		/>
+	);
+}
 
 export function ReportEvidenceGallery({
 	evidence,
@@ -45,6 +45,8 @@ export function ReportEvidenceGallery({
 
 	useEffect(() => {
 		let active = true;
+		if (!evidence) return;
+
 		void Promise.all(
 			evidence
 				.filter((item) => item.type === "image" || item.type === "video")
@@ -69,14 +71,16 @@ export function ReportEvidenceGallery({
 		).then((items) => {
 			if (active) setResolvedEvidence(items);
 		});
+
 		return () => {
 			active = false;
 		};
 	}, [evidence]);
 
-	const mediaCount = evidence.filter(
+	const mediaCount = evidence?.filter(
 		(item) => item.type === "image" || item.type === "video"
 	).length;
+
 	if (!mediaCount) return null;
 
 	return (
@@ -107,8 +111,7 @@ export function ReportEvidenceGallery({
 								/>
 							) : null}
 							{item.source && item.type === "video" ? (
-								// <EvidenceVideo source={item.source} />
-								<Text>Video is not supported.</Text>
+								<EvidenceVideo source={item.source} />
 							) : null}
 							<Text variant="bodySmall">{item.name}</Text>
 							{item.error ? (

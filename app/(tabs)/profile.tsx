@@ -29,19 +29,23 @@ export default function ProfileScreen() {
 	const nextMedal = nextMedalForPoints(points);
 
 	async function leave() {
+		// await signOut();
+		//return <Redirect href="/" />;
 		setSigningOut(true);
 		try {
 			await signOut();
 			// Exit the nested tab stack in one navigation action. This prevents the
 			// anonymous session created after sign-out from leaving this screen visible.
-			router.replace("/");
+			router.replace("/login");
 		} catch (cause) {
-			setSigningOut(false);
 			setAlertMessage(
 				cause instanceof Error ? cause.message : "Unable to sign out right now."
 			);
+		} finally {
+			setSigningOut(false);
 		}
 	}
+
 	async function enableAlerts() {
 		setAlertsLoading(true);
 		setAlertMessage("");
@@ -58,6 +62,7 @@ export default function ProfileScreen() {
 			setAlertsLoading(false);
 		}
 	}
+
 	async function disableAlerts() {
 		setAlertsLoading(true);
 		setAlertMessage("");

@@ -17,13 +17,14 @@ import { useAuth } from "@/store/auth-store";
 import { ScreenEntrance } from "@/components/screen-entrance";
 export default function Summary() {
 	const { report, setReport, submit } = useReportStore();
-	const { isAnonymous, configured } = useAuth();
+	const { isAnonymous, configured, user } = useAuth();
 	const [isSpeaking, setIsSpeaking] = useState(false);
 	const [isEvidencePromptVisible, setIsEvidencePromptVisible] = useState(false);
 	const [isAccountPromptVisible, setIsAccountPromptVisible] = useState(false);
 	const [isPickingEvidence, setIsPickingEvidence] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [evidenceError, setEvidenceError] = useState("");
+
 	if (!report) {
 		router.replace("/");
 		return null;
@@ -50,9 +51,11 @@ export default function Summary() {
 		},
 		[]
 	);
+
 	async function share() {
 		await Share.share({ message });
 	}
+
 	function toggleSpeech() {
 		if (isSpeaking) {
 			void Speech.stop();
@@ -68,6 +71,7 @@ export default function Summary() {
 			onError: () => setIsSpeaking(false),
 		});
 	}
+
 	async function submitReport() {
 		setIsSubmitting(true);
 		try {
@@ -86,17 +90,23 @@ export default function Summary() {
 		if (isAnonymous) {
 			setIsAccountPromptVisible(true);
 			return;
+		} else if (user && !isAnonymous) {
+			router.replace("/(tabs)");
+		} else {
+			router.replace("/");
 		}
-		router.replace("/(tabs)");
 	}
+
 	function maybeLater() {
 		setIsAccountPromptVisible(false);
-		router.replace("/(tabs)");
+		router.replace("/");
 	}
+
 	function createAccount() {
 		setIsAccountPromptVisible(false);
 		router.push("/login?mode=upgrade");
 	}
+
 	function attachEvidence(asset: ImagePicker.ImagePickerAsset) {
 		const type =
 			asset.type === "video" || asset.mimeType?.startsWith("video/")
@@ -116,6 +126,7 @@ export default function Summary() {
 			],
 		});
 	}
+
 	async function pickEvidence() {
 		setEvidenceError("");
 		setIsPickingEvidence(true);
@@ -143,6 +154,7 @@ export default function Summary() {
 			setIsPickingEvidence(false);
 		}
 	}
+
 	async function captureEvidence(mediaType: "images" | "videos") {
 		setEvidenceError("");
 		setIsPickingEvidence(true);
@@ -168,6 +180,7 @@ export default function Summary() {
 			setIsPickingEvidence(false);
 		}
 	}
+
 	function removeEvidence() {
 		setReport({ ...report!, evidence: [] });
 		setEvidenceError("");
@@ -320,12 +333,14 @@ export default function Summary() {
 							verified community responder
 						</Text>
 					</Dialog.Content>
-					<Dialog.Actions>
-						<Button onPress={maybeLater}>Maybe Later</Button>
-						<Button mode="contained" onPress={createAccount}>
-							Create Account
-						</Button>
-					</Dialog.Actions>
+					{isAnonymous && (
+						<Dialog.Actions>
+							<Button onPress={maybeLater}>Maybe Later</Button>
+							<Button mode="contained" onPress={createAccount}>
+								Create Account
+							</Button>
+						</Dialog.Actions>
+					)}
 				</Dialog>
 			</Portal>
 		</ScreenEntrance>

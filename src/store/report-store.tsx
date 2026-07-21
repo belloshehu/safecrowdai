@@ -24,10 +24,12 @@ export function ReportProvider({ children }: { children: ReactNode }) {
 	const [report, setReport] = useState<IncidentReport | null>(null);
 	const [submitted, setSubmitted] = useState<IncidentReport[]>([]);
 	const { user, configured } = useAuth();
+
 	useEffect(() => {
 		if (!user || !configured) return;
 		return subscribeToMyReports(user.uid, setSubmitted);
 	}, [configured, user?.uid]);
+
 	const value = useMemo(
 		() => ({
 			report,

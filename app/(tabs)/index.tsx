@@ -6,7 +6,9 @@ import { ScreenEntrance } from "@/components/screen-entrance";
 
 function formatSubmittedAt(value: string) {
 	const date = new Date(value);
-	return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+	return Number.isNaN(date.getTime())
+		? "Date unavailable"
+		: date.toLocaleString();
 }
 
 function formatStatus(status: string) {
@@ -19,13 +21,13 @@ export default function Home() {
 		<ScreenEntrance>
 			<ScrollView
 				style={{ backgroundColor: "#000000" }}
-				contentContainerStyle={{ padding: 20, gap: 18 }}
+				contentContainerStyle={{ padding: 20, gap: 18, marginTop: 30 }}
 			>
-				<Text variant="headlineMedium">Stay safe. Report early.</Text>
-				<Text variant="bodyLarge">
+				<Text variant="headlineSmall">Stay safe. Report early.</Text>
+				{/* <Text variant="bodyLarge">
 					SafeCrowd helps witnesses report dangerous crowd escalation without
 					putting themselves at greater risk.
-				</Text>
+				</Text> */}
 				<Card style={{ backgroundColor: "#19382E" }}>
 					<Card.Content style={{ gap: 12 }}>
 						<Text variant="titleLarge">See something escalating?</Text>
@@ -71,7 +73,8 @@ export default function Home() {
 						>
 							<Card.Content style={{ gap: 8 }}>
 								<Chip icon="progress-check">
-									{formatStatus(report.status)} · {report.risk.level} · {report.risk.score}/100
+									{formatStatus(report.status)} · {report.risk.level} ·{" "}
+									{report.risk.score}/100
 								</Chip>
 								<Text variant="titleMedium">{report.facts.incidentType}</Text>
 								<Text variant="bodySmall">

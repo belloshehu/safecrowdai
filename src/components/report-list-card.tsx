@@ -20,7 +20,7 @@ export function ReportListCard({
 	report: IncidentReport;
 	onPress: () => void;
 }) {
-	const attachmentCount = report.evidence.filter(
+	const attachmentCount = report?.evidence?.filter(
 		(item) => item.type === "image" || item.type === "video"
 	).length;
 	return (
