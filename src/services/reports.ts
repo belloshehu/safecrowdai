@@ -21,7 +21,11 @@ async function uploadEvidence(report: IncidentReport) {
 		const response = await fetch(evidence.uri);
 		const blob = await response.blob();
 		const path = `reports/${report.reporterUid}/${report.id}/${evidence.id}`;
-		await uploadBytes(storageRef(storage, path), blob, { contentType: blob.type || undefined });
+		const fallbackContentType =
+			evidence.type === "video" ? "video/mp4" : "image/jpeg";
+		await uploadBytes(storageRef(storage, path), blob, {
+			contentType: blob.type || fallbackContentType,
+		});
 		return { id: evidence.id, type: evidence.type, name: evidence.name, storagePath: path };
 	}));
 }

@@ -15,7 +15,8 @@
 				"expo-image-picker",
 				{
 					"photosPermission": "Allow SafeCrowd to attach evidence to your private incident report.",
-					"cameraPermission": "Allow SafeCrowd to capture evidence for your private incident report."
+					"cameraPermission": "Allow SafeCrowd to capture evidence for your private incident report.",
+					"microphonePermission": "Allow SafeCrowd to record audio with video evidence for your private incident report."
 				}
 			],
 			"expo-audio",

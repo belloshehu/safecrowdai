@@ -4,7 +4,8 @@ import { Icon } from "react-native-paper";
 import { useAuth } from "@/store/auth-store";
 
 export default function TabLayout() {
-	const { user, loading } = useAuth();
+	const { user, loading, isAnonymous } = useAuth();
+
 	if (loading) {
 		return (
 			<View
@@ -19,7 +20,21 @@ export default function TabLayout() {
 			</View>
 		);
 	}
-	if (!user) return <Redirect href="/login" />;
+	if (!user) {
+		// return (
+		// 	<View
+		// 		style={{
+		// 			flex: 1,
+		// 			justifyContent: "center",
+		// 			alignItems: "center",
+		// 			backgroundColor: "#000000",
+		// 		}}
+		// 	>
+		// 		<ActivityIndicator color="#70E0B5" />
+		// 	</View>
+		// );
+		return <Redirect href={"/"} />;
+	}
 
 	return (
 		<Tabs

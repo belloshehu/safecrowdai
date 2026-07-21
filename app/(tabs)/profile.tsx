@@ -1,5 +1,5 @@
 import { ScrollView, View } from "react-native";
-import { router } from "expo-router";
+import { Redirect, router } from "expo-router";
 import { Avatar, Button, Card, List, Text } from "react-native-paper";
 import React, { useState } from "react";
 import { useAuth } from "@/store/auth-store";
@@ -22,13 +22,25 @@ export default function ProfileScreen() {
 	const { submitted } = useReportStore();
 	const [alertMessage, setAlertMessage] = useState("");
 	const [alertsLoading, setAlertsLoading] = useState(false);
+	const [signingOut, setSigningOut] = useState(false);
 	const contributions = contributionSummaryFromReports(submitted.length);
 	const points = contributionPoints(contributions);
 	const medal = medalForPoints(points);
 	const nextMedal = nextMedalForPoints(points);
+
 	async function leave() {
-		await signOut();
-		router.replace("/login");
+		setSigningOut(true);
+		try {
+			await signOut();
+			// Exit the nested tab stack in one navigation action. This prevents the
+			// anonymous session created after sign-out from leaving this screen visible.
+			router.replace("/");
+		} catch (cause) {
+			setSigningOut(false);
+			setAlertMessage(
+				cause instanceof Error ? cause.message : "Unable to sign out right now."
+			);
+		}
 	}
 	async function enableAlerts() {
 		setAlertsLoading(true);
@@ -102,7 +114,12 @@ export default function ProfileScreen() {
 								{alertMessage ? <Text>{alertMessage}</Text> : null}
 							</>
 						)}
-						<Button mode="outlined" onPress={leave}>
+						<Button
+							mode="outlined"
+							loading={signingOut}
+							disabled={signingOut}
+							onPress={leave}
+						>
 							Sign out
 						</Button>
 					</Card.Content>

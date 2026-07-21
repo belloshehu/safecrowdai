@@ -2,7 +2,13 @@ import { useCallback, useRef, type ReactNode } from "react";
 import { AccessibilityInfo, Animated, Easing } from "react-native";
 import { useFocusEffect } from "expo-router";
 
-export function ScreenEntrance({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+export function ScreenEntrance({
+	children,
+	delay = 0,
+}: {
+	children: ReactNode;
+	delay?: number;
+}) {
 	const opacity = useRef(new Animated.Value(0)).current;
 	const translateY = useRef(new Animated.Value(18)).current;
 
@@ -20,8 +26,20 @@ export function ScreenEntrance({ children, delay = 0 }: { children: ReactNode; d
 				opacity.setValue(0);
 				translateY.setValue(18);
 				animation = Animated.parallel([
-					Animated.timing(opacity, { toValue: 1, duration: 280, delay, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-					Animated.timing(translateY, { toValue: 0, duration: 360, delay, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+					Animated.timing(opacity, {
+						toValue: 1,
+						duration: 280,
+						delay,
+						easing: Easing.out(Easing.cubic),
+						useNativeDriver: true,
+					}),
+					Animated.timing(translateY, {
+						toValue: 0,
+						duration: 360,
+						delay,
+						easing: Easing.out(Easing.cubic),
+						useNativeDriver: true,
+					}),
 				]);
 				animation.start();
 			});
@@ -32,5 +50,9 @@ export function ScreenEntrance({ children, delay = 0 }: { children: ReactNode; d
 		}, [delay, opacity, translateY])
 	);
 
-	return <Animated.View style={{ flex: 1, opacity, transform: [{ translateY }] }}>{children}</Animated.View>;
+	return (
+		<Animated.View style={{ flex: 1, opacity, transform: [{ translateY }] }}>
+			{children}
+		</Animated.View>
+	);
 }

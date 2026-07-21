@@ -4,6 +4,15 @@ import { Button, Card, Chip, Divider, Text } from "react-native-paper";
 import { useReportStore } from "@/store/report-store";
 import { ScreenEntrance } from "@/components/screen-entrance";
 
+function formatSubmittedAt(value: string) {
+	const date = new Date(value);
+	return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+}
+
+function formatStatus(status: string) {
+	return `${status.slice(0, 1).toUpperCase()}${status.slice(1)}`;
+}
+
 export default function Home() {
 	const { submitted } = useReportStore();
 	return (
@@ -60,11 +69,14 @@ export default function Home() {
 								})
 							}
 						>
-							<Card.Content>
-								<Chip>
-									{report.risk.level} · {report.risk.score}/100
+							<Card.Content style={{ gap: 8 }}>
+								<Chip icon="progress-check">
+									{formatStatus(report.status)} · {report.risk.level} · {report.risk.score}/100
 								</Chip>
 								<Text variant="titleMedium">{report.facts.incidentType}</Text>
+								<Text variant="bodySmall">
+									Submitted: {formatSubmittedAt(report.createdAt)}
+								</Text>
 								<Text>
 									{report.facts.locationName ??
 										report.location?.approximateLabel ??

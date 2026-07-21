@@ -69,17 +69,16 @@ export default function Summary() {
 		});
 	}
 	async function submitReport() {
-		setIsEvidencePromptVisible(false);
 		setIsSubmitting(true);
 		try {
 			await submit();
+			setIsEvidencePromptVisible(false);
 		} catch (cause) {
 			setEvidenceError(
 				cause instanceof Error
 					? cause.message
 					: "Unable to submit your report. Please try again."
 			);
-			setIsEvidencePromptVisible(true);
 			return;
 		} finally {
 			setIsSubmitting(false);
@@ -99,7 +98,10 @@ export default function Summary() {
 		router.push("/login?mode=upgrade");
 	}
 	function attachEvidence(asset: ImagePicker.ImagePickerAsset) {
-		const type = asset.type === "video" ? "video" : "image";
+		const type =
+			asset.type === "video" || asset.mimeType?.startsWith("video/")
+				? "video"
+				: "image";
 		setReport({
 			...report!,
 			evidence: [
@@ -141,7 +143,7 @@ export default function Summary() {
 			setIsPickingEvidence(false);
 		}
 	}
-	async function captureEvidence() {
+	async function captureEvidence(mediaType: "images" | "videos") {
 		setEvidenceError("");
 		setIsPickingEvidence(true);
 		try {
@@ -153,7 +155,7 @@ export default function Summary() {
 				return;
 			}
 			const result = await ImagePicker.launchCameraAsync({
-				mediaTypes: ["images", "videos"],
+				mediaTypes: [mediaType],
 				quality: 1,
 			});
 			if (result.canceled || !result.assets[0]) return;
@@ -264,9 +266,18 @@ export default function Summary() {
 							icon="camera"
 							style={{ marginTop: 16 }}
 							disabled={isPickingEvidence}
-							onPress={captureEvidence}
+							onPress={() => captureEvidence("images")}
 						>
-							{isPickingEvidence ? "Opening camera…" : "Take photo or video"}
+							{isPickingEvidence ? "Opening camera…" : "Take photo"}
+						</Button>
+						<Button
+							mode="outlined"
+							icon="video"
+							style={{ marginTop: 8 }}
+							disabled={isPickingEvidence}
+							onPress={() => captureEvidence("videos")}
+						>
+							{isPickingEvidence ? "Opening camera…" : "Record video"}
 						</Button>
 						<Button
 							mode="outlined"

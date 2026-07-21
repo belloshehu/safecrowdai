@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Button, Card, Dialog, Portal, Text } from "react-native-paper";
 import type { ReportStatus } from "@/types/domain";
 import { updatePersistentReportStatus } from "@/services/reports";
@@ -10,7 +10,10 @@ type ReportStatusControlsProps = {
 	status: ReportStatus;
 };
 
-export function ReportStatusControls({ reportId, status }: ReportStatusControlsProps) {
+export function ReportStatusControls({
+	reportId,
+	status,
+}: ReportStatusControlsProps) {
 	const [pendingStatus, setPendingStatus] = useState<SenderStatus | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState("");
@@ -41,19 +44,26 @@ export function ReportStatusControls({ reportId, status }: ReportStatusControlsP
 					<Text variant="titleMedium">Update this report</Text>
 					{isClosed ? (
 						<Text>
-							This report is {status}. Nearby community members have been informed.
+							This report is {status}. Nearby community members have been
+							informed.
 						</Text>
 					) : (
 						<>
 							<Text>
 								Only update the report when the situation has changed. Nearby
-								community members will receive the new status without seeing your
-								exact location.
+								community members will receive the new status without seeing
+								your exact location.
 							</Text>
-							<Button mode="contained" onPress={() => setPendingStatus("resolved")}>
+							<Button
+								mode="contained"
+								onPress={() => setPendingStatus("resolved")}
+							>
 								Mark resolved
 							</Button>
-							<Button mode="outlined" onPress={() => setPendingStatus("withdrawn")}>
+							<Button
+								mode="outlined"
+								onPress={() => setPendingStatus("withdrawn")}
+							>
 								Withdraw report
 							</Button>
 						</>
@@ -68,19 +78,25 @@ export function ReportStatusControls({ reportId, status }: ReportStatusControlsP
 					onDismiss={() => setPendingStatus(null)}
 				>
 					<Dialog.Title>
-						{pendingStatus === "resolved" ? "Mark report resolved?" : "Withdraw this report?"}
+						{pendingStatus === "resolved"
+							? "Mark report resolved?"
+							: "Withdraw this report?"}
 					</Dialog.Title>
 					<Dialog.Content>
 						<Text>
-							Nearby people who received this report will see this update in real
-							time. This action cannot be reversed.
+							Nearby people who received this report will see this update in
+							real time. This action cannot be reversed.
 						</Text>
 					</Dialog.Content>
 					<Dialog.Actions>
 						<Button disabled={loading} onPress={() => setPendingStatus(null)}>
 							Cancel
 						</Button>
-						<Button mode="contained" loading={loading} onPress={confirmStatusUpdate}>
+						<Button
+							mode="contained"
+							loading={loading}
+							onPress={confirmStatusUpdate}
+						>
 							Confirm
 						</Button>
 					</Dialog.Actions>

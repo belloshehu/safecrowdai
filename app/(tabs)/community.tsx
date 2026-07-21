@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView } from "react-native";
-import { router } from "expo-router";
-import { Button, Card, Chip, SegmentedButtons, Text } from "react-native-paper";
+import { Modal, ScrollView, View } from "react-native";
+import { Card, Chip, SegmentedButtons, Text } from "react-native-paper";
 import { ApproximateAreaMap } from "@/components/approximate-area-map";
 import { ScreenEntrance } from "@/components/screen-entrance";
 import {
@@ -32,38 +31,20 @@ function formatStatusUpdatedAt(value?: string) {
 
 export default function CommunityScreen() {
 	const { user, isAnonymous, configured } = useAuth();
-	const [section, setSection] = useState<CommunitySection>("reports");
+	const [section, setSection] = useState<CommunitySection>("tips");
 	const [reports, setReports] = useState<NearbyReport[]>([]);
+	const [selectedReport, setSelectedReport] = useState<NearbyReport | null>(null);
 
 	useEffect(() => {
 		if (!user || isAnonymous || !configured) return;
 		return subscribeToNearbyReports(user.uid, setReports);
 	}, [configured, isAnonymous, user?.uid]);
 
-	function renderReports() {
-		if (isAnonymous) {
-			return (
-				<Card>
-					<Card.Content style={{ gap: 12 }}>
-						<Chip icon="lock">Account required</Chip>
-						<Text variant="titleMedium">
-							Create an account to see nearby reports
-						</Text>
-						<Text>
-							Your anonymous report stays private. Create an account to receive
-							community updates without losing it.
-						</Text>
-						<Button
-							mode="contained"
-							onPress={() => router.push("/login?mode=upgrade")}
-						>
-							Create account
-						</Button>
-					</Card.Content>
-				</Card>
-			);
-		}
+	useEffect(() => {
+		if (isAnonymous && section === "reports") setSection("tips");
+	}, [isAnonymous, section]);
 
+	function renderReports() {
 		return (
 			<>
 				<Card>
@@ -80,7 +61,7 @@ export default function CommunityScreen() {
 				<Text variant="titleMedium">Reports near you</Text>
 				{reports.length ? (
 					reports.map((report) => (
-						<Card key={report.id}>
+						<Card key={report.id} onPress={() => setSelectedReport(report)}>
 							<Card.Content style={{ gap: 10 }}>
 								<Chip>
 									{report.risk.level} · {report.risk.score}/100
@@ -96,7 +77,7 @@ export default function CommunityScreen() {
 										The circle is an approximate area of about{" "}
 										{Math.round((report.coarseArea.radiusMeters * 2) / 1000)} km
 										across. It does not reveal the victim's or reporter's exact
-										location.
+										location. Tap this report to open the larger map.
 									</Text>
 								) : null}
 								<Text>{report.facts.summary}</Text>
@@ -280,7 +261,10 @@ export default function CommunityScreen() {
 				<SegmentedButtons
 					value={section}
 					onValueChange={(value) => setSection(value as CommunitySection)}
-					buttons={[
+					buttons={isAnonymous ? [
+						{ value: "tips", label: "Tips", icon: "shield-check" },
+						{ value: "learn", label: "Learn", icon: "school" },
+					] : [
 						{ value: "reports", label: "Reports", icon: "map-marker-alert" },
 						{ value: "tips", label: "Tips", icon: "shield-check" },
 						{ value: "learn", label: "Learn", icon: "school" },
@@ -292,6 +276,32 @@ export default function CommunityScreen() {
 					? renderTips()
 					: renderLearn()}
 			</ScrollView>
+			<Modal
+				visible={selectedReport !== null}
+				animationType="slide"
+				onRequestClose={() => setSelectedReport(null)}
+			>
+				<View style={{ flex: 1, backgroundColor: "#000000", padding: 20, gap: 16 }}>
+					<View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+						<Text variant="titleLarge" style={{ flex: 1 }}>
+							Approximate incident area
+						</Text>
+						<Chip icon="close" onPress={() => setSelectedReport(null)}>
+							Close
+						</Chip>
+					</View>
+					<Text>{selectedReport?.locationLabel}</Text>
+					{selectedReport?.coarseArea ? (
+						<ApproximateAreaMap area={selectedReport.coarseArea} height={460} />
+					) : (
+						<Text>No map area was provided with this community alert.</Text>
+					)}
+					<Text variant="bodySmall">
+						This map shows only an approximate area. It never reveals the victim's
+						or reporter's exact location.
+					</Text>
+				</View>
+			</Modal>
 		</ScreenEntrance>
 	);
 }

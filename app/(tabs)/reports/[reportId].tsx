@@ -54,7 +54,7 @@ export default function TabReportDetailsScreen() {
 				</Chip>
 				<Text variant="headlineSmall">{report.facts.incidentType}</Text>
 				<Text>{report.facts.summary}</Text>
-				{/* <ReportEvidenceGallery evidence={report.evidence} /> */}
+				<ReportEvidenceGallery evidence={report.evidence} />
 				<Card>
 					<Card.Content style={{ gap: 8 }}>
 						<Text variant="titleMedium">Private report location</Text>

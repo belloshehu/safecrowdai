@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
 	ActivityIndicator,
+	ImageBackground,
 	ScrollView,
 	View,
 	useWindowDimensions,
@@ -16,16 +17,19 @@ const slides = [
 		icon: "shield-alert",
 		title: "Report safely, early",
 		body: "Share what you can safely observe. SafeCrowd helps turn your report into clear next steps.",
+		image: require("../assets/images/safecrowd-carousel1.jpg"),
 	},
 	{
 		icon: "map-marker-radius",
 		title: "Protect your privacy",
 		body: "Only an approximate area is used to match urgent safety reports with nearby responders.",
+		image: require("../assets/images/safecrowd-carousel2.jpg"),
 	},
 	{
 		icon: "account-group",
 		title: "Strengthen your community",
 		body: "Create an account to follow reports, receive updates, and become a verified responder.",
+		image: require("../assets/images/safecrowd-carousel3.jpg"),
 	},
 ] as const;
 
@@ -33,13 +37,13 @@ export default function WelcomeScreen() {
 	const { width } = useWindowDimensions();
 	const scrollView = useRef<ScrollView>(null);
 	const [activeSlide, setActiveSlide] = useState(0);
-	const { loading, user } = useAuth();
+	const { loading, user, isSigningOut } = useAuth();
 
 	useEffect(() => {
-		if (!loading && user && !user.isAnonymous) {
+		if (!loading && !isSigningOut && user && !user.isAnonymous) {
 			router.replace("/(tabs)");
 		}
-	}, [loading, user]);
+	}, [isSigningOut, loading, user]);
 
 	useEffect(() => {
 		const interval = setInterval(() => {
@@ -72,7 +76,7 @@ export default function WelcomeScreen() {
 			<View
 				style={{ flex: 1, backgroundColor: "#000000", paddingVertical: 28 }}
 			>
-				<View style={{ paddingHorizontal: 24, gap: 8 }}>
+				<View style={{ paddingHorizontal: 24, gap: 8, marginTop: 20 }}>
 					<BrandHomeLink />
 					<Text variant="bodyLarge" style={{ color: "#B9C9C1" }}>
 						See something escalating? Your safety comes first.
@@ -93,7 +97,8 @@ export default function WelcomeScreen() {
 				>
 					{slides.map((slide) => (
 						<View key={slide.title} style={{ width, paddingHorizontal: 24 }}>
-							<View
+							<ImageBackground
+								source={slide.image}
 								style={{
 									minHeight: 280,
 									justifyContent: "center",
@@ -101,9 +106,16 @@ export default function WelcomeScreen() {
 									gap: 22,
 									padding: 28,
 									borderRadius: 28,
-									backgroundColor: "#19382E",
+									overflow: "hidden",
 								}}
+								imageStyle={{ borderRadius: 28 }}
 							>
+								<View
+									style={{
+										...{ position: "absolute", inset: 0 },
+										backgroundColor: "rgba(0, 30, 20, 0.8)",
+									}}
+								/>
 								<Avatar.Icon
 									size={72}
 									icon={slide.icon}
@@ -114,7 +126,7 @@ export default function WelcomeScreen() {
 									{slide.title}
 								</Text>
 								<Text variant="bodyLarge">{slide.body}</Text>
-							</View>
+							</ImageBackground>
 						</View>
 					))}
 				</ScrollView>
@@ -149,14 +161,21 @@ export default function WelcomeScreen() {
 						Start a safety report
 					</Button>
 					<Button
-						mode="outlined"
+						mode="elevated"
 						icon="login"
 						onPress={() => router.push("/login")}
 					>
 						Sign in or create an account
 					</Button>
 					<Button
-						mode="text"
+						mode="elevated"
+						icon="account-group"
+						onPress={() => router.push("/community")}
+					>
+						View community
+					</Button>
+					<Button
+						mode="elevated"
 						icon="file-document-outline"
 						onPress={() => router.push("/my-reports")}
 					>

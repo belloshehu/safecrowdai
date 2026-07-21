@@ -364,8 +364,8 @@ export default function ReportScreen() {
 										</Button>
 									)}
 									{voiceSegmentUris.length > 0 && (
-										<Button
-											mode="outlined"
+									<Button
+										mode="outlined"
 											icon={isReplayingVoice ? "pause-circle" : "play-circle"}
 											onPress={replayVoiceMessage}
 										>
@@ -393,6 +393,10 @@ export default function ReportScreen() {
 										editable={!isListening && !isStarting}
 										placeholder="Live transcription will appear here…"
 										mode="outlined"
+										left={<TextInput.Icon icon="microphone-message" />}
+										returnKeyType="done"
+										onSubmitEditing={begin}
+										blurOnSubmit
 										style={{ minHeight: 116, textAlignVertical: "top" }}
 									/>
 								</Card.Content>
@@ -411,6 +415,10 @@ export default function ReportScreen() {
 								onChangeText={updateText}
 								placeholder="A crowd of about 30 people is gathering near Mile One Market..."
 								mode="outlined"
+								left={<TextInput.Icon icon="text-box-edit-outline" />}
+								returnKeyType="done"
+								onSubmitEditing={begin}
+								blurOnSubmit
 								style={{ minHeight: 116, textAlignVertical: "top" }}
 							/>
 						</>

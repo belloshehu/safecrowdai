@@ -6,7 +6,7 @@ import { useAuth } from "@/store/auth-store";
 import { useReportStore } from "@/store/report-store";
 import { ScreenEntrance } from "@/components/screen-entrance";
 import { ReportStatusControls } from "@/components/report-status-controls";
-// import { ReportEvidenceGallery } from "@/components/report-evidence-gallery";
+import { ReportEvidenceGallery } from "@/components/report-evidence-gallery";
 
 function formatSubmittedAt(value: string) {
 	const date = new Date(value);
@@ -56,7 +56,7 @@ export default function ReportDetailsScreen() {
 				</Chip>
 				<Text variant="headlineSmall">{report.facts.incidentType}</Text>
 				<Text>{report.facts.summary}</Text>
-				{/* <ReportEvidenceGallery evidence={report.evidence} /> */}
+				<ReportEvidenceGallery evidence={report.evidence} />
 				<Card>
 					<Card.Content style={{ gap: 8 }}>
 						<Text variant="titleMedium">Private report location</Text>

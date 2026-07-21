@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Card, HelperText, Text, TextInput } from "react-native-paper";
@@ -17,13 +17,21 @@ export default function LoginScreen() {
 	const [password, setPassword] = useState("");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState("");
+	const phoneInput = useRef<{ focus: () => void }>(null);
+	const emailInput = useRef<{ focus: () => void }>(null);
+	const passwordInput = useRef<{ focus: () => void }>(null);
 
 	useEffect(() => {
 		setIsSignUp(isUpgrade);
 	}, [isUpgrade]);
 
+	useEffect(() => {
+		if (user && !user.isAnonymous) {
+			router.replace("/(tabs)");
+		}
+	}, [user]);
+
 	if (user && !user.isAnonymous) {
-		router.replace("/(tabs)");
 		return null;
 	}
 
@@ -78,8 +86,8 @@ export default function LoginScreen() {
 							: "Sign in to access your safety community, alerts, and private reports."}
 					</Text>
 					<Card>
-						<Card.Content style={{ gap: 14 }}>
-							<Text variant="headlineSmall">
+						<Card.Content style={{ gap: 14, backgroundColor: "#000" }}>
+							<Text variant="titleLarge">
 								{isSignUp ? "Create your account" : "Welcome back"}
 							</Text>
 							{!configured ? (
@@ -95,6 +103,9 @@ export default function LoginScreen() {
 										autoComplete="name"
 										label="Full name"
 										mode="outlined"
+										left={<TextInput.Icon icon="account-outline" />}
+										returnKeyType="next"
+										onSubmitEditing={() => phoneInput.current?.focus()}
 										value={fullName}
 										onChangeText={setFullName}
 									/>
@@ -103,14 +114,20 @@ export default function LoginScreen() {
 										keyboardType="phone-pad"
 										label="Phone number"
 										mode="outlined"
+										left={<TextInput.Icon icon="phone-outline" />}
+										ref={(input: { focus: () => void } | null) => {
+											phoneInput.current = input;
+										}}
+										returnKeyType="next"
+										onSubmitEditing={() => emailInput.current?.focus()}
 										placeholder="+234 801 234 5678"
 										value={phoneNumber}
 										onChangeText={setPhoneNumber}
 									/>
-									<HelperText type="info" visible>
+									{/* <HelperText type="info" visible>
 										Your phone number is not used for sign-in until phone
 										verification is enabled.
-									</HelperText>
+									</HelperText> */}
 								</>
 							) : null}
 							<TextInput
@@ -119,6 +136,12 @@ export default function LoginScreen() {
 								keyboardType="email-address"
 								label="Email address"
 								mode="outlined"
+								left={<TextInput.Icon icon="email-outline" />}
+								ref={(input: { focus: () => void } | null) => {
+									emailInput.current = input;
+								}}
+								returnKeyType="next"
+								onSubmitEditing={() => passwordInput.current?.focus()}
 								value={email}
 								onChangeText={setEmail}
 							/>
@@ -128,6 +151,12 @@ export default function LoginScreen() {
 								secureTextEntry
 								label="Password"
 								mode="outlined"
+								left={<TextInput.Icon icon="lock-outline" />}
+								ref={(input: { focus: () => void } | null) => {
+									passwordInput.current = input;
+								}}
+								returnKeyType="done"
+								onSubmitEditing={submit}
 								value={password}
 								onChangeText={setPassword}
 							/>
@@ -142,20 +171,22 @@ export default function LoginScreen() {
 							>
 								{isSignUp ? "Create account" : "Sign in"}
 							</Button>
-							{!isUpgrade && (
-								<Button
-									mode="text"
-									disabled={loading}
-									onPress={() => {
-										setIsSignUp((value) => !value);
-										setError("");
-									}}
-								>
-									{isSignUp
-										? "Already have an account? Sign in"
-										: "New to SafeCrowd? Create an account"}
-								</Button>
-							)}
+							<Button
+								mode="text"
+								disabled={loading}
+								onPress={() => {
+									setError("");
+									if (isSignUp) {
+										router.replace("/login");
+										return;
+									}
+									setIsSignUp(true);
+								}}
+							>
+								{isSignUp
+									? "Already have an account? Sign in"
+									: "New to SafeCrowd? Create an account"}
+							</Button>
 						</Card.Content>
 					</Card>
 					<Text variant="bodySmall">

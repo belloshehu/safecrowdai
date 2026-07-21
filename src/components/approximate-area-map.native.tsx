@@ -2,9 +2,19 @@ import { Platform, View } from "react-native";
 import { Text } from "react-native-paper";
 import { AppleMaps, GoogleMaps } from "expo-maps";
 
-type ApproximateArea = { latitude: number; longitude: number; radiusMeters: number };
+type ApproximateArea = {
+	latitude: number;
+	longitude: number;
+	radiusMeters: number;
+};
 
-export function ApproximateAreaMap({ area }: { area?: ApproximateArea }) {
+export function ApproximateAreaMap({
+	area,
+	height = 210,
+}: {
+	area?: ApproximateArea;
+	height?: number;
+}) {
 	if (!area) return null;
 	const coordinates = { latitude: area.latitude, longitude: area.longitude };
 	const cameraPosition = { coordinates, zoom: 13 };
@@ -23,10 +33,30 @@ export function ApproximateAreaMap({ area }: { area?: ApproximateArea }) {
 		lineWidth: 2,
 	};
 	if (Platform.OS === "android") {
-		return <GoogleMaps.View style={{ height: 210, borderRadius: 12, overflow: "hidden" }} cameraPosition={cameraPosition} markers={[marker]} circles={[circle]} />;
+		return (
+			<GoogleMaps.View
+				style={{ height, borderRadius: 12, overflow: "hidden" }}
+				cameraPosition={cameraPosition}
+				markers={[marker]}
+				circles={[circle]}
+			/>
+		);
 	}
 	if (Platform.OS === "ios") {
-		return <AppleMaps.View style={{ height: 210, borderRadius: 12, overflow: "hidden" }} cameraPosition={cameraPosition} markers={[marker]} circles={[circle]} />;
+		return (
+			<AppleMaps.View
+				style={{ height, borderRadius: 12, overflow: "hidden" }}
+				cameraPosition={cameraPosition}
+				markers={[marker]}
+				circles={[circle]}
+			/>
+		);
 	}
-	return <View><Text>Map previews are available in the Android or iOS development build.</Text></View>;
+	return (
+		<View>
+			<Text>
+				Map previews are available in the Android or iOS development build.
+			</Text>
+		</View>
+	);
 }

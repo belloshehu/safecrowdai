@@ -56,7 +56,7 @@ export default function ReportsTabScreen() {
 							report={report}
 							onPress={() =>
 								router.push({
-									pathname: "/(tabs)/reports/[reportId]",
+									pathname: "/reports/[reportId]",
 									params: { reportId: report.id },
 								})
 							}

@@ -1,4 +1,12 @@
 import { Stack } from "expo-router";
+import { useFonts } from "expo-font";
+import {
+	Manrope_400Regular,
+	Manrope_500Medium,
+	Manrope_600SemiBold,
+	Manrope_700Bold,
+	Manrope_800ExtraBold,
+} from "@expo-google-fonts/manrope";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PaperProvider, MD3DarkTheme } from "react-native-paper";
 import { ReportProvider } from "@/store/report-store";
@@ -7,6 +15,69 @@ import { PushNotificationHandler } from "@/components/push-notification-handler"
 const queryClient = new QueryClient();
 const theme = {
 	...MD3DarkTheme,
+	fonts: {
+		...MD3DarkTheme.fonts,
+		displayLarge: {
+			...MD3DarkTheme.fonts.displayLarge,
+			fontFamily: "Manrope_800ExtraBold",
+		},
+		displayMedium: {
+			...MD3DarkTheme.fonts.displayMedium,
+			fontFamily: "Manrope_800ExtraBold",
+		},
+		displaySmall: {
+			...MD3DarkTheme.fonts.displaySmall,
+			fontFamily: "Manrope_700Bold",
+		},
+		headlineLarge: {
+			...MD3DarkTheme.fonts.headlineLarge,
+			fontFamily: "Manrope_700Bold",
+		},
+		headlineMedium: {
+			...MD3DarkTheme.fonts.headlineMedium,
+			fontFamily: "Manrope_700Bold",
+		},
+		headlineSmall: {
+			...MD3DarkTheme.fonts.headlineSmall,
+			fontFamily: "Manrope_700Bold",
+		},
+		titleLarge: {
+			...MD3DarkTheme.fonts.titleLarge,
+			fontFamily: "Manrope_600SemiBold",
+		},
+		titleMedium: {
+			...MD3DarkTheme.fonts.titleMedium,
+			fontFamily: "Manrope_600SemiBold",
+		},
+		titleSmall: {
+			...MD3DarkTheme.fonts.titleSmall,
+			fontFamily: "Manrope_600SemiBold",
+		},
+		bodyLarge: {
+			...MD3DarkTheme.fonts.bodyLarge,
+			fontFamily: "Manrope_400Regular",
+		},
+		bodyMedium: {
+			...MD3DarkTheme.fonts.bodyMedium,
+			fontFamily: "Manrope_400Regular",
+		},
+		bodySmall: {
+			...MD3DarkTheme.fonts.bodySmall,
+			fontFamily: "Manrope_400Regular",
+		},
+		labelLarge: {
+			...MD3DarkTheme.fonts.labelLarge,
+			fontFamily: "Manrope_600SemiBold",
+		},
+		labelMedium: {
+			...MD3DarkTheme.fonts.labelMedium,
+			fontFamily: "Manrope_500Medium",
+		},
+		labelSmall: {
+			...MD3DarkTheme.fonts.labelSmall,
+			fontFamily: "Manrope_500Medium",
+		},
+	},
 	colors: {
 		...MD3DarkTheme.colors,
 		primary: "#70E0B5",
@@ -22,6 +93,16 @@ const theme = {
 	},
 };
 export default function Layout() {
+	const [fontsLoaded, fontError] = useFonts({
+		Manrope_400Regular,
+		Manrope_500Medium,
+		Manrope_600SemiBold,
+		Manrope_700Bold,
+		Manrope_800ExtraBold,
+	});
+
+	if (!fontsLoaded && !fontError) return null;
+
 	return (
 		<QueryClientProvider client={queryClient}>
 			<PaperProvider theme={theme}>
@@ -35,6 +116,7 @@ export default function Layout() {
 								headerTintColor: "#FFFFFF",
 								contentStyle: { backgroundColor: "#000000" },
 							}}
+							initialRouteName="index"
 						>
 							<Stack.Screen name="index" options={{ headerShown: false }} />
 							<Stack.Screen
@@ -67,6 +149,7 @@ export default function Layout() {
 								name="report-summary"
 								options={{ title: "Incident report" }}
 							/>
+							<Stack.Screen name="community" options={{ title: "Community" }} />
 						</Stack>
 					</ReportProvider>
 				</AuthProvider>
