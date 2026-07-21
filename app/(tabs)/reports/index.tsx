@@ -36,8 +36,8 @@ export default function ReportsTabScreen() {
 				<Text variant="headlineSmall">My submitted reports</Text>
 				<Text variant="bodyLarge" style={{ color: "#B9C9C1" }}>
 					{user?.isAnonymous
-						? "These reports are linked to your anonymous SafeCrowd identity on this device."
-						: "These reports are linked to your SafeCrowd account."}
+						? "These reports are linked to your anonymous Amojus identity on this device."
+						: "These reports are linked to your Amojus account."}
 				</Text>
 				<Divider />
 				{submitted.length === 0 ? (

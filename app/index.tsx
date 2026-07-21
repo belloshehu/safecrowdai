@@ -16,20 +16,20 @@ const slides = [
 	{
 		icon: "shield-alert",
 		title: "Report safely, early",
-		body: "Share what you can safely observe. SafeCrowd helps turn your report into clear next steps.",
-		image: require("../assets/images/safecrowd-carousel1.jpg"),
+		body: "Share what you can safely observe. Amojus helps turn your report into clear next steps.",
+		image: require("../assets/images/amojus-carousel1.jpg"),
 	},
 	{
 		icon: "map-marker-radius",
 		title: "Protect your privacy",
 		body: "Only an approximate area is used to match urgent safety reports with nearby responders.",
-		image: require("../assets/images/safecrowd-carousel2.jpg"),
+		image: require("../assets/images/amojus-carousel2.jpg"),
 	},
 	{
 		icon: "account-group",
 		title: "Strengthen your community",
 		body: "Create an account to follow reports, receive updates, and become a verified responder.",
-		image: require("../assets/images/safecrowd-carousel3.jpg"),
+		image: require("../assets/images/amojus-carousel3.jpg"),
 	},
 ] as const;
 

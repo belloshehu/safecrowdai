@@ -85,7 +85,7 @@ export default function ProfileScreen() {
 					<Card.Content style={{ alignItems: "center", gap: 10 }}>
 						<Avatar.Icon size={64} icon="account" />
 						<Text variant="titleLarge">
-							{user?.email ?? "Your SafeCrowd profile"}
+							{user?.email ?? "Your Amojus profile"}
 						</Text>
 						<Text>
 							Sign in to protect your reports across devices and join a verified

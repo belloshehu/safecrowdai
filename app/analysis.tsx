@@ -55,7 +55,7 @@ export default function Analysis() {
 				</Card>
 				<Card>
 					<Card.Content>
-						<Text variant="titleMedium">What SafeCrowd understood</Text>
+						<Text variant="titleMedium">What Amojus understood</Text>
 						<Text>{report.facts.summary}</Text>
 						<Text>
 							Location:{" "}
